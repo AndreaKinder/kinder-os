@@ -1,0 +1,5 @@
+# Kinder OS - Rust/Cargo packages (optional)
+# Install via: cargo install <package>
+
+# Argument parser for CLI tools
+docpars

@@ -1,0 +1,102 @@
+# Kinder OS - Required packages (pacman)
+# These packages are always installed regardless of user choices
+
+# =============================================================================
+# Base utilities and dotfiles management
+# =============================================================================
+git
+base-devel
+chezmoi
+jq
+ripgrep
+fd
+xdg-user-dirs
+libnotify
+
+# =============================================================================
+# XDG Desktop Portals and Polkit
+# =============================================================================
+xdg-desktop-portal
+xdg-desktop-portal-gtk
+xdg-desktop-portal-gnome
+polkit
+mate-polkit
+
+# =============================================================================
+# Status bar, launcher, notifications, lock screen, wallpaper, clipboard, input
+# =============================================================================
+waybar
+mako
+fuzzel
+swaybg
+swaylock
+swayidle
+wl-clipboard
+wl-clip-persist
+cliphist
+wtype
+
+# =============================================================================
+# Shell, editors, and system monitoring
+# =============================================================================
+fish
+cachyos-fish-config
+neovim
+micro
+btop
+fastfetch
+
+# =============================================================================
+# Audio and multimedia (PipeWire)
+# =============================================================================
+pipewire
+pipewire-audio
+pipewire-pulse
+pipewire-alsa
+wireplumber
+gst-plugin-pipewire
+playerctl
+
+# =============================================================================
+# Network, Bluetooth, and power management
+# =============================================================================
+networkmanager
+bluez
+bluez-utils
+power-profiles-daemon
+
+# =============================================================================
+# Login manager (TTY-based with tuigreet aesthetic)
+# =============================================================================
+greetd
+greetd-tuigreet
+
+# =============================================================================
+# Fonts (TUI monochrome aesthetic + Nerd Font icons)
+# =============================================================================
+ttf-dejavu
+ttf-meslo-nerd
+awesome-terminal-fonts
+noto-fonts
+noto-fonts-emoji
+
+# =============================================================================
+# Required applications (previously optional)
+# =============================================================================
+zen-browser-bin
+obsidian
+firefoxpwa
+espeak-ng
+
+# =============================================================================
+# Useful tools
+# =============================================================================
+github-cli
+lazygit
+ufw
+
+# =============================================================================
+# Common hardware support (Intel)
+# =============================================================================
+intel-media-driver
+vulkan-intel

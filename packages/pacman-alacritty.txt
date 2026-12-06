@@ -1,0 +1,4 @@
+# Kinder OS - Alacritty terminal emulator
+# Install if user chooses Alacritty as the default terminal
+
+alacritty

@@ -1,0 +1,5 @@
+# Kinder OS - Niri compositor (Wayland tiling)
+# Install if user chooses Niri as the window manager
+
+niri
+xwayland-satellite

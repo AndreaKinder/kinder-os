@@ -1,0 +1,5 @@
+# Kinder OS - Hyprland compositor (Wayland tiling)
+# Install if user chooses Hyprland as the window manager
+
+hyprland
+xwayland
