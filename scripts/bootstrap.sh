@@ -502,7 +502,30 @@ configure_user_services() {
     done
 }
 
-# ── 9. Resumen post-instalación ───────────────────────────────────────────────
+# ── 9. Reemplazar logo de Pi Code con logo de Kinder OS ──────────────────────
+replace_pi_logo() {
+    step "Reemplazando logo de Pi Code con logo de Kinder OS"
+
+    if ! command -v pi >/dev/null 2>&1; then
+        info "Pi Code no está instalado, omitiendo reemplazo de logo."
+        return 0
+    fi
+
+    local script_dir=""
+    if [[ -n "${BASH_SOURCE[0]:-}" && -f "${BASH_SOURCE[0]}" ]]; then
+        script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+    fi
+
+    local replace_script="$script_dir/replace-pi-logo.sh"
+    if [[ -x "$replace_script" ]]; then
+        run sudo "$replace_script"
+        info "Logo de Pi Code reemplazado con logo de Kinder OS (<K>)"
+    else
+        warn "Script de reemplazo de logo no encontrado en $replace_script"
+    fi
+}
+
+# ── 10. Resumen post-instalación ─────────────────────────────────────────────
 print_post_install() {
     step "Instalación completada — pasos manuales restantes"
 
@@ -558,6 +581,7 @@ main() {
     configure_user_account
     apply_dotfiles
     configure_user_services
+    replace_pi_logo
     print_post_install
 }
 
