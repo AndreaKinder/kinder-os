@@ -290,10 +290,21 @@ create_filesystem() {
 install_base() {
     step "Instalación del sistema base"
     
-    info "Descargando e instalando paquetes..."
-    pacstrap -C /etc/pacman-offline.conf /mnt base base-devel linux-cachyos linux-firmware \
-        sudo networkmanager grub btrfs-progs cryptsetup dosfstools f2fs-tools \
-        xfsprogs ntfs-3g man-db man-pages nano vim
+    # Lista de paquetes del repo offline
+    local packages=(
+        base base-devel linux-cachyos linux-firmware
+        sudo networkmanager grub btrfs-progs cryptsetup
+        dosfstools f2fs-tools xfsprogs ntfs-3g
+        man-db man-pages nano vim
+        greetd greetd-tuigreet
+        pipewire pipewire-audio pipewire-pulse wireplumber
+        bluez bluez-utils
+        fish foot waybar mako
+        chezmoi jq ripgrep fd
+    )
+    
+    info "Instalando paquetes desde repositorio offline..."
+    pacstrap -C /etc/pacman-offline.conf /mnt "${packages[@]}"
     
     info "Generando fstab..."
     genfstab -U /mnt >> /mnt/etc/fstab
@@ -305,7 +316,13 @@ install_base() {
 configure_system() {
     step "Configurando sistema instalado"
     
+    # Obtener UUID de la partición cifrada para el bootloader
+    local luks_uuid
+    luks_uuid=$(blkid -s UUID -o value "${DISK}2")
+    
     arch-chroot /mnt /bin/bash <<CHROOT_EOF
+set -e
+
 # Zona horaria y locale
 ln -sf /usr/share/zoneinfo/Europe/Madrid /etc/localtime
 sed -i 's/#es_ES.UTF-8 UTF-8/es_ES.UTF-8 UTF-8/' /etc/locale.gen
@@ -318,15 +335,16 @@ echo "127.0.0.1 localhost" >> /etc/hosts
 echo "::1 localhost" >> /etc/hosts
 echo "127.0.1.1 $HOSTNAME.localdomain $HOSTNAME" >> /etc/hosts
 
-# Contraseña root
-echo "root:" | chpasswd
+# Contraseña root (bloqueada, solo sudo)
+passwd -l root
 
 # Crear usuario
-useradd -m -G wheel -s /bin/bash $USERNAME
+useradd -m -G wheel,audio,video,network -s /usr/bin/fish $USERNAME
 echo "$USERNAME:$USER_PASS" | chpasswd
 
-# Sudo para el usuario
-echo "$USERNAME ALL=(ALL:ALL) ALL" > /etc/sudoers.d/$USERNAME
+# Sudo sin contraseña para el usuario
+echo "$USERNAME ALL=(ALL:ALL) NOPASSWD: ALL" > /etc/sudoers.d/$USERNAME
+chmod 440 /etc/sudoers.d/$USERNAME
 
 # mkinitcpio con hooks para LUKS y Btrfs
 cat > /etc/mkinitcpio.conf <<MKINITCPIO_EOF
@@ -335,39 +353,97 @@ BINARIES=()
 FILES=()
 HOOKS=(base systemd autodetect modconf kms keyboard sd-vconsole block sd-encrypt filesystems fsck)
 MKINITCPIO_EOF
-    
-    # Regenerar initramfs
-    mkinitcpio -P
-    
+
+# Regenerar initramfs
+mkinitcpio -P
+
+# ── Bootloader ──────────────────────────────────────────────────────────────
+CRYPTDEVICE_PARAM="cryptdevice=UUID=$luks_uuid:cryptroot root=/dev/mapper/cryptroot rootflags=subvol=@ rw"
+
+if [[ "$BOOTLOADER" == "grub" ]]; then
     # Instalar GRUB
+    grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=KinderOS
+    grub-mkconfig -o /boot/grub/grub.cfg
+    
+    # Añadir parámetros de cifrado
+    sed -i "s|GRUB_CMDLINE_LINUX_DEFAULT=\".*\"|GRUB_CMDLINE_LINUX_DEFAULT=\"loglevel=3 quiet $CRYPTDEVICE_PARAM\"|" /etc/default/grub
+    grub-mkconfig -o /boot/grub/grub.cfg
+elif [[ "$BOOTLOADER" == "systemd-boot" ]]; then
+    # Instalar systemd-boot
+    bootctl install
+    
+    # Crear entrada de arranque
+    cat > /boot/loader/entries/kinder-os.conf <<BOOT_ENTRY_EOF
+title   Kinder OS
+linux   /vmlinuz-linux-cachyos
+initrd  /initramfs-linux-cachyos.img
+options $CRYPTDEVICE_PARAM loglevel=3 quiet
+BOOT_ENTRY_EOF
+    
+    # Configurar loader.conf
+    cat > /boot/loader/loader.conf <<LOADER_EOF
+default kinder-os.conf
+timeout 3
+editor no
+LOADER_EOF
+fi
+
+# ── Habilitar servicios ────────────────────────────────────────────────────
+systemctl enable NetworkManager.service
+systemctl enable greetd.service
+systemctl enable bluetooth.service
+systemctl enable pipewire.socket pipewire-pulse.socket wireplumber.service
+systemctl enable fstrim.timer
+
+# ── Configurar greetd para autologin del usuario ──────────────────────────
+cat > /etc/greetd/config.toml <<GREETD_EOF
+[terminal]
+vt = 1
+
+[default_session]
+command = "tuigreet --time --remember --cmd niri-session"
+user = "$USERNAME"
+GREETD_EOF
+
 CHROOT_EOF
-    
-    if [[ "$BOOTLOADER" == "grub" ]]; then
-        arch-chroot /mnt grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=KinderOS
-        arch-chroot /mnt grub-mkconfig -o /boot/grub/grub.cfg
-    fi
-    
-    # Añadir parámetro cryptdevice a GRUB
-    local luks_uuid
-    luks_uuid=$(blkid -s UUID -o value "${DISK}2")
-    arch-chroot /mnt sed -i "s/GRUB_CMDLINE_LINUX_DEFAULT=\".*/GRUB_CMDLINE_LINUX_DEFAULT=\"loglevel=3 quiet cryptdevice=UUID=$luks_uuid:cryptroot root=\/dev\/mapper\/cryptroot rootflags=subvol=@\"/" /etc/default/grub
-    arch-chroot /mnt grub-mkconfig -o /boot/grub/grub.cfg
     
     info "Configuración completada"
 }
 
 # ── Copiar dotfiles y branding ───────────────────────────────────────────────
 deploy_dotfiles() {
-    step "Desplegando configuraciones"
+    step "Desplegando configuraciones y branding"
     
-    # Copiar branding
-    cp -r /usr/share/kinder-branding/* /mnt/usr/share/ || true
+    # Copiar branding al sistema instalado
+    if [[ -d /usr/share/kinder-branding ]]; then
+        cp -r /usr/share/kinder-branding/* /mnt/usr/share/
+        info "Branding copiado"
+    fi
     
-    # Copiar dotfiles del skel
-    cp -r /etc/skel/.config /mnt/home/$USERNAME/
-    chown -R $USERNAME:$USERNAME /mnt/home/$USERNAME
+    # Copiar dotfiles desde el skel de la ISO
+    if [[ -d /etc/skel/.config ]]; then
+        arch-chroot /mnt cp -r /etc/skel/.config /home/$USERNAME/
+        arch-chroot /mnt chown -R $USERNAME:$USERNAME /home/$USERNAME/.config
+        info "Dotfiles copiados desde skel"
+    fi
     
-    info "Configuraciones desplegadas"
+    # Copiar scripts de utilidad
+    if [[ -d /etc/skel/.local ]]; then
+        arch-chroot /mnt cp -r /etc/skel/.local /home/$USERNAME/
+        arch-chroot /mnt chown -R $USERNAME:$USERNAME /home/$USERNAME/.local
+    fi
+    
+    # Crear directorios necesarios
+    arch-chroot /mnt mkdir -p /home/$USERNAME/Imágenes/Wallpapers
+    arch-chroot /mnt mkdir -p /home/$USERNAME/Notas/journal
+    arch-chroot /mnt chown -R $USERNAME:$USERNAME /home/$USERNAME/Imágenes /home/$USERNAME/Notas
+    info "Directorios de usuario creados"
+    
+    # Ejecutar replace-pi-logo.sh si existe
+    if [[ -f /mnt/usr/local/bin/replace-pi-logo.sh ]]; then
+        info "Reemplazando logo de Pi Code..."
+        arch-chroot /mnt /usr/local/bin/replace-pi-logo.sh || true
+    fi
 }
 
 # ── Finalización ─────────────────────────────────────────────────────────────

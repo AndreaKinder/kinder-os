@@ -1,0 +1,75 @@
+// Reglas de ventanas
+// https://niri-wm.github.io/niri/Configuration:-Window-Rules
+
+// Picture-in-Picture de Firefox como ventana flotante
+window-rule {
+    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    open-floating true
+}
+
+// Abrir btop (desde Waybar) como ventana flotante
+window-rule {
+    match app-id="^btop$"
+    open-floating true
+    default-column-width { proportion 0.65; }
+    default-window-height { proportion 0.7; }
+    draw-border-with-background false
+}
+
+// Abrir calcurse (desde Waybar) como ventana flotante
+window-rule {
+    match app-id="^calcurse$"
+    open-floating true
+    default-column-width { proportion 0.65; }
+    default-window-height { proportion 0.7; }
+    draw-border-with-background false
+}
+
+// Evitar fondo sólido del focus-ring detrás del terminal transparente (foot)
+window-rule {
+    match app-id="^foot$"
+    match app-id="^footclient$"
+    draw-border-with-background false
+}
+
+// Quitar bordes y márgenes de ventana en todas las web apps (FirefoxPWA: WhatsApp, HEY, etc.)
+window-rule {
+    match app-id=r#"^FFPWA-"#
+    open-maximized-to-edges true
+    geometry-corner-radius 0
+    focus-ring {
+        off
+    }
+    border {
+        off
+    }
+    draw-border-with-background false
+}
+
+// Abrir juegos de Steam en pantalla completa
+window-rule {
+    match app-id=r#"^steam_app_"#
+    match app-id="^gamescope$"
+    open-fullscreen true
+}
+
+// Abrir RommDeck y Steam Big Picture en pantalla completa y siempre en la pantalla integrada (eDP-1)
+window-rule {
+    match app-id=r#"^io\.github\.s0liton\.RommDeck$"#
+    match app-id="^steam$" title=r#"Big\s+Picture"#
+    open-fullscreen true
+    open-on-output "eDP-1"
+}
+
+// Ejemplo: ocultar gestores de contraseñas en capturas de pantalla
+/-window-rule {
+    match app-id=r#"^org\.keepassxc\.KeePassXC$"#
+    match app-id=r#"^org\.gnome\.World\.Secrets$"#
+    block-out-from "screen-capture"
+}
+
+// Bordes redondeados estilo Nothing OS para todas las ventanas
+window-rule {
+    geometry-corner-radius 12
+    clip-to-geometry true
+}

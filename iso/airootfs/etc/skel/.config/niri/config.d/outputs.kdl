@@ -1,0 +1,6 @@
+// Monitores y salidas
+// https://niri-wm.github.io/niri/Configuration:-Outputs
+// Portable: sin modos, escalas ni posiciones fijas. Niri usa el modo preferido de
+// cada monitor según su EDID, así que la resolución sale bien en cualquier máquina.
+// El layout exacto de este equipo (eDP-1 + ultrawide) vive en outputs.andrea.kdl,
+// que el instalador restaura como outputs.kdl al volcar el sistema al disco.
