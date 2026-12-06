@@ -1,0 +1,37 @@
+# Kinder OS Plymouth Theme - Nothing OS Aesthetic
+# Monochrome, dot-matrix style
+
+# Set the background color (black)
+Window.SetBackgroundTopColor (0.0, 0.0, 0.0);
+Window.SetBackgroundBottomColor (0.0, 0.0, 0.0);
+
+# Number of boxes
+num_boxes = 21;
+
+# Box positions and properties
+for (i = 0; i < num_boxes; i++) {
+    box[i] = Image.Text("<K>", 1.0, 1.0, 1.0);
+    box[i].SetOpacity(0);
+    box[i].SetX(Window.GetWidth() / 2);
+    box[i].SetY(Window.GetHeight() / 2);
+}
+
+# Animation function
+fun refresh_callback (t) {
+    center_x = Window.GetWidth() / 2;
+    center_y = Window.GetHeight() / 2;
+    
+    for (i = 0; i < num_boxes; i++) {
+        angle = (t * 0.5) + (i * (2 * Math.Pi / num_boxes));
+        radius = 100 + 50 * Math.Sin(t * 0.3);
+        
+        x = center_x + radius * Math.Cos(angle);
+        y = center_y + radius * Math.Sin(angle);
+        
+        box[i].SetX(x);
+        box[i].SetY(y);
+        box[i].SetOpacity(1.0 - (i / num_boxes));
+    }
+}
+
+Plymouth.SetRefreshFunction (refresh_callback);

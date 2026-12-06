@@ -1,0 +1,15 @@
+[Theme]
+Name=Kinder OS
+Description=Nothing OS inspired boot animation
+
+[Desktop Entry]
+Type=Theme
+Name=Kinder OS
+Comment=Nothing OS inspired boot animation
+
+[plugin]
+Module=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/kinder
+ScriptFile=/usr/share/plymouth/themes/kinder/kinder.script
