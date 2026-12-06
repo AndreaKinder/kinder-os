@@ -6,3 +6,6 @@ voxtype-bin
 
 # Virtual keyboard for Wayland
 wvkbd
+
+# Pi Code - Default system AI agent
+pi-coding-agent-bin
