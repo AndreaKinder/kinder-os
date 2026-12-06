@@ -1,0 +1,92 @@
+/* Estética Nothing OS: tarjeta grafito flotante, esquinas redondeadas,
+   tipografía Space Grotesk y acento LED rojo #D71921 */
+
+* {
+    bg:          #141414;
+    bg-alt:      #1c1c1e;
+    fg:          #f5f5f5;
+    fg-bright:   #ffffff;
+    fg-dim:      #8e8e93;
+    border-col:  #2b2b2b;
+    accent:      #d71921;
+    accent-text: #ffffff;
+
+    background-color: transparent;
+    text-color:       @fg;
+    margin:           0px;
+    padding:          0px;
+    spacing:          0px;
+}
+
+window {
+    background-color: @bg;
+    border:           1px solid;
+    border-color:     @border-col;
+    border-radius:    16px;
+    width:            480px;
+    padding:          16px;
+}
+
+mainbox {
+    spacing: 10px;
+}
+
+inputbar {
+    background-color: @bg-alt;
+    border-radius:    12px;
+    padding:          8px 12px;
+    spacing:          8px;
+    children:         [ prompt, entry ];
+}
+
+prompt {
+    text-color: @accent;
+    font:       "Space Grotesk Bold 10";
+}
+
+entry {
+    text-color:        @fg-bright;
+    placeholder:       "Buscar...";
+    placeholder-color: @fg-dim;
+}
+
+listview {
+    lines:        10;
+    columns:      1;
+    fixed-height: false;
+    scrollbar:    false;
+    spacing:      4px;
+}
+
+element {
+    padding:       7px 10px;
+    border-radius: 999px;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+    text-color:       @fg;
+}
+
+element selected.normal {
+    background-color: @accent;
+    text-color:       @accent-text;
+}
+
+element-text {
+    text-color: inherit;
+    vertical-align: 0.5;
+}
+
+message {
+    border:           1px solid;
+    border-color:     @border-col;
+    border-radius:    12px;
+    padding:          6px 10px;
+    background-color: @bg-alt;
+}
+
+textbox {
+    text-color: @fg;
+}
