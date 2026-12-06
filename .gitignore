@@ -1,0 +1,56 @@
+# Build artifacts
+/build/
+/target/
+*.iso
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS files
+Thumbs.db
+
+# Package manager
+*.pkg.tar.*
+*.cache/
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/
+
+# Configuration backups
+*.bak
+*.backup
+
+# Generated files
+*.gen
+*.generated
+
+# Secrets and credentials (never commit)
+*.key
+*.pem
+*.p12
+*.pfx
+*.keystore
+.env
+.env.local
+
+# AI tool configurations (do not publish)
+.agents/
+.opencode/
+.cursor/
+.cursorrules
+CLAUDE.md
+AGENTS.md
+
+# Package lock files (if needed, uncomment)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
