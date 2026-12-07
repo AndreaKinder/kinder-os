@@ -1,0 +1,7 @@
+NAME="Kinder OS"
+PRETTY_NAME="Kinder OS"
+ID=kinderos
+ID_LIKE=arch
+BUILD_ID=rolling
+ANSI_COLOR="38;2;215;25;33"
+HOME_URL="https://github.com/AndreaKinder/kinder-os"
