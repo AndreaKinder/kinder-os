@@ -1,5 +1,0 @@
-# Kinder OS - Sway compositor (Wayland tiling)
-# Install if user chooses Sway as the window manager
-
-sway
-xwayland

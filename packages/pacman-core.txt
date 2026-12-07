@@ -96,6 +96,36 @@ lazygit
 ufw
 
 # =============================================================================
+# Boot, cifrado y sistema de archivos (críticos para arrancar tras instalar)
+# - cryptsetup: sin él, el hook sd-encrypt no puede construir el initramfs
+# - efibootmgr: necesario para grub-install en UEFI
+# - mkinitcpio: genera el initramfs
+# - dosfstools: fsck de la partición EFI
+# - intel/amd-ucode: microcódigo cargado por el gestor de arranque
+# =============================================================================
+cryptsetup
+efibootmgr
+mkinitcpio
+dosfstools
+intel-ucode
+amd-ucode
+
+# =============================================================================
+# Swap comprimida en RAM (sin swapfile: la raíz es LUKS2+btrfs)
+# =============================================================================
+zram-generator
+
+# =============================================================================
+# Repos y firmas del sistema YA INSTALADO (no de la ISO)
+# - keyrings: sin ellos pacman no puede verificar paquetes tras instalar
+# - mirrorlists: los Include de /etc/kinder-target/pacman.conf
+# =============================================================================
+cachyos-keyring
+cachyos-mirrorlist
+cachyos-v3-mirrorlist
+pacman-mirrorlist
+
+# =============================================================================
 # Common hardware support (Intel)
 # =============================================================================
 intel-media-driver

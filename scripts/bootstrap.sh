@@ -149,7 +149,7 @@ preflight_checks() {
         die "No ejecutes este script como root. Lánzalo con tu usuario normal (usará sudo cuando toque)."
     fi
 
-    command -v pacman >/dev/null 2>&1 || die "No se encontró 'pacman'. Este script está pensado para CachyOS / Arch Linux."
+    command -v pacman >/dev/null 2>&1 || die "No se encontró 'pacman'. Este script está pensado para Kinder OS / CachyOS."
     command -v sudo   >/dev/null 2>&1 || die "No se encontró 'sudo'."
 
     if [[ -r /etc/os-release ]]; then

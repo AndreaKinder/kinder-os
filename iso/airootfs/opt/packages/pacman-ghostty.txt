@@ -1,4 +1,0 @@
-# Kinder OS - Ghostty terminal emulator
-# Install if user chooses Ghostty as the default terminal
-
-ghostty

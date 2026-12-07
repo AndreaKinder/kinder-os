@@ -1,4 +1,0 @@
-# Kinder OS - Foot terminal emulator
-# Install if user chooses Foot as the default terminal
-
-foot

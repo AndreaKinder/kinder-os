@@ -18,6 +18,13 @@ Thumbs.db
 *.pkg.tar.*
 *.cache/
 
+# Kinder OS: artefactos generados en el build (nunca versionar)
+# - opt/repo: repositorio offline con las bases de datos binarias (offline.db/.files)
+# - opt/packages: copia generada desde packages/ (fuente única)
+/iso/airootfs/opt/repo/
+/iso/airootfs/opt/packages/
+/out/
+
 # Logs
 *.log
 

@@ -19,9 +19,15 @@ error() { echo -e "${RED}[ERROR]${NC} $1"; }
 
 # ── Configuration ─────────────────────────────────────────────────────────────
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ISO_DIR="${SCRIPT_DIR}/../iso"
-OUTPUT_DIR="${SCRIPT_DIR}/../out"
+REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+ISO_DIR="${REPO_ROOT}/iso"
+OUTPUT_DIR="${REPO_ROOT}/out"
 WORK_DIR="/tmp/kinder-os-build"
+
+# Fuente única de las listas de paquetes: packages/ (la copia dentro del perfil
+# de la ISO es un artefacto de build, no se versiona).
+PKG_SRC_DIR="${REPO_ROOT}/packages"
+PKG_ISO_DIR="${ISO_DIR}/airootfs/opt/packages"
 
 # ── Preflight ─────────────────────────────────────────────────────────────────
 preflight() {
@@ -44,7 +50,16 @@ preflight() {
         error "ISO profile not found at ${ISO_DIR}/profiledef.sh"
         exit 1
     fi
-    
+
+    # Las listas de paquetes deben existir en la fuente única
+    if [[ ! -f "${PKG_SRC_DIR}/pacman-core.txt" ]]; then
+        error "No se encontró ${PKG_SRC_DIR}/pacman-core.txt"
+        exit 1
+    fi
+
+    sync_package_lists
+    sync_iso_scripts
+
     # Check offline repo
     if [[ ! -d "${ISO_DIR}/airootfs/opt/repo" ]] || [[ -z "$(ls -A ${ISO_DIR}/airootfs/opt/repo/ 2>/dev/null)" ]]; then
         warn "Offline repository is empty. Run ./scripts/setup-offline-repo.sh first"
@@ -61,6 +76,55 @@ preflight() {
     mkdir -p "$OUTPUT_DIR"
 }
 
+# ── Sincronizar listas de paquetes ────────────────────────────────────────────
+# packages/ es la fuente única; iso/airootfs/opt/packages/ se regenera aquí.
+# Así el instalador usa exactamente las mismas listas con las que se generó el
+# repositorio offline (antes eran dos copias versionadas que podían divergir).
+sync_package_lists() {
+    info "Syncing package lists from packages/ ..."
+
+    if [[ ! -d "$PKG_ISO_DIR" ]]; then
+        mkdir -p "$PKG_ISO_DIR"
+    fi
+
+    local f base changed=0
+    local -a sources=("${PKG_SRC_DIR}"/pacman-*.txt)
+    [[ -f "${PKG_SRC_DIR}/aur.txt" ]] && sources+=("${PKG_SRC_DIR}/aur.txt")
+
+    for f in "${sources[@]}"; do
+        [[ -e "$f" ]] || continue
+        base="$(basename "$f")"
+        if ! cmp -s "$f" "${PKG_ISO_DIR}/${base}" 2>/dev/null; then
+            cp -f "$f" "${PKG_ISO_DIR}/${base}"
+            info "  updated ${base}"
+            changed=1
+        fi
+    done
+
+    # Eliminar de la ISO listas que ya no existen en la fuente
+    for f in "${PKG_ISO_DIR}"/*.txt; do
+        [[ -e "$f" ]] || continue
+        base="$(basename "$f")"
+        if [[ ! -f "${PKG_SRC_DIR}/${base}" ]]; then
+            rm -f "$f"
+            warn "  removed stale ${base}"
+            changed=1
+        fi
+    done
+
+    [[ "$changed" -eq 0 ]] && info "  package lists already in sync"
+}
+
+# ── Sincronizar scripts compartidos hacia la ISO ─────────────────────────────
+sync_iso_scripts() {
+    local src="${SCRIPT_DIR}/replace-pi-logo.sh"
+    local dst="${ISO_DIR}/airootfs/usr/local/bin/replace-pi-logo.sh"
+    if [[ -f "$src" ]] && ! cmp -s "$src" "$dst" 2>/dev/null; then
+        install -Dm755 "$src" "$dst"
+        info "Synced replace-pi-logo.sh into ISO airootfs"
+    fi
+}
+
 # ── Build ISO ─────────────────────────────────────────────────────────────────
 build_iso() {
     info "Building Kinder OS ISO..."
@@ -70,16 +134,13 @@ build_iso() {
     echo ""
     
     # Build with mkarchiso
+    # Con `set -e`, si mkarchiso falla el script ya termina aquí; el antiguo
+    # `if [[ $? -eq 0 ]]` era código muerto (la rama else era inalcanzable).
     mkarchiso -v -w "$WORK_DIR" -o "$OUTPUT_DIR" "$ISO_DIR"
-    
-    if [[ $? -eq 0 ]]; then
-        info "ISO built successfully!"
-        echo ""
-        ls -lh "${OUTPUT_DIR}"/*.iso 2>/dev/null || true
-    else
-        error "ISO build failed"
-        exit 1
-    fi
+
+    info "ISO built successfully!"
+    echo ""
+    ls -lh "${OUTPUT_DIR}"/*.iso 2>/dev/null || true
 }
 
 # ── Generate Checksum ─────────────────────────────────────────────────────────
