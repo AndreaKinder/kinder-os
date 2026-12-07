@@ -108,7 +108,7 @@ die() {
 choose() {
   local out=""
   if [[ "${HAS_GUM:-0}" -eq 1 ]]; then
-    out=$(gum choose "${GUM_CHOOSE_STYLE[@]}" "$@" 2>/dev/null) || out=""
+    out=$(gum choose "${GUM_CHOOSE_STYLE[@]}" "$@") || out=""
   else
     # Fallback sin gum: menú numerado por stdin
     local -a opts=()
@@ -125,7 +125,7 @@ choose() {
 input_text() {
   local out=""
   if [[ "${HAS_GUM:-0}" -eq 1 ]]; then
-    out=$(gum input "${GUM_INPUT_STYLE[@]}" "$@" 2>/dev/null) || out=""
+    out=$(gum input "${GUM_INPUT_STYLE[@]}" "$@") || out=""
   else
     read -r out || out=""
   fi
@@ -135,7 +135,7 @@ input_text() {
 input_pass() {
   local out=""
   if [[ "${HAS_GUM:-0}" -eq 1 ]]; then
-    out=$(gum input --password "${GUM_INPUT_STYLE[@]}" "$@" 2>/dev/null) || out=""
+    out=$(gum input --password "${GUM_INPUT_STYLE[@]}" "$@") || out=""
   else
     read -rs out || out=""
     printf '\n' >&2
@@ -450,7 +450,7 @@ select_disk() {
 # ── Datos del usuario ─────────────────────────────────────────────────────────
 
 get_user() {
-  step "Nombre de usuario:"
+  info "Nombre de usuario:"
 
   USERNAME=$(input_text --prompt "Usuario: " --placeholder "usuario" --header "Nombre de usuario:")
   [[ -n "$USERNAME" ]] || die "El nombre de usuario es obligatorio"
@@ -460,7 +460,7 @@ get_user() {
 }
 
 get_user_pass() {
-  step "Contraseña del usuario:"
+  info "Contraseña del usuario:"
 
   USER_PASS=$(input_pass --prompt "Contraseña: " --header "Contraseña del usuario:")
   [[ -n "$USER_PASS" ]] || die "La contraseña es obligatoria"
@@ -470,7 +470,7 @@ get_user_pass() {
 get_user_pass_confirm() {
   get_user_pass
 
-  step "Confirama contraseña:"
+  info "Confirama contraseña:"
 
   USER_PASS_CONFIRM=$(input_pass --prompt "Confirmar: " --header "Confirmar contraseña:")
   if [[ "$USER_PASS" != "$USER_PASS_CONFIRM" ]]; then
@@ -480,7 +480,7 @@ get_user_pass_confirm() {
 }
 
 configure_user() {
-  step "Configuración de usuario"
+  info "Configuración de usuario"
 
   HOSTNAME=$(input_text --prompt "Hostname: " --placeholder "kinder-os" --header "Nombre del equipo:")
   if [[ -z "$HOSTNAME" ]]; then
