@@ -448,6 +448,37 @@ select_disk() {
 }
 
 # ── Datos del usuario ─────────────────────────────────────────────────────────
+
+get_user() {
+  step "Nombre de usuario:"
+
+  USERNAME=$(input_text --prompt "Usuario: " --placeholder "usuario" --header "Nombre de usuario:")
+  [[ -n "$USERNAME" ]] || die "El nombre de usuario es obligatorio"
+  if [[ ! "$USERNAME" =~ ^[a-z_][a-z0-9_-]*$ ]]; then
+    die "Nombre de usuario inválido: $USERNAME (usa minúsculas, sin espacios)"
+  fi
+}
+
+get_user_pass() {
+  step "Contraseña del usuario:"
+
+  USER_PASS=$(input_pass --prompt "Contraseña: " --header "Contraseña del usuario:")
+  [[ -n "$USER_PASS" ]] || die "La contraseña es obligatoria"
+
+}
+
+get_user_pass_confirm() {
+  get_user_pass
+
+  step "Confirama contraseña:"
+
+  USER_PASS_CONFIRM=$(input_pass --prompt "Confirmar: " --header "Confirmar contraseña:")
+  if [[ "$USER_PASS" != "$USER_PASS_CONFIRM" ]]; then
+    die "Las contraseñas no coinciden"
+  fi
+
+}
+
 configure_user() {
   step "Configuración de usuario"
 
@@ -459,25 +490,15 @@ configure_user() {
     die "Hostname inválido: $HOSTNAME"
   fi
 
-  USERNAME=$(input_text --prompt "Usuario: " --placeholder "usuario" --header "Nombre de usuario:")
-  [[ -n "$USERNAME" ]] || die "El nombre de usuario es obligatorio"
-  if [[ ! "$USERNAME" =~ ^[a-z_][a-z0-9_-]*$ ]]; then
-    die "Nombre de usuario inválido: $USERNAME (usa minúsculas, sin espacios)"
-  fi
+  get_user
 
-  USER_PASS=$(input_pass --prompt "Contraseña: " --header "Contraseña del usuario:")
-  [[ -n "$USER_PASS" ]] || die "La contraseña es obligatoria"
+  get_user_pass_confirm
 
-  USER_PASS_CONFIRM=$(input_pass --prompt "Confirmar: " --header "Confirmar contraseña:")
-  if [[ "$USER_PASS" != "$USER_PASS_CONFIRM" ]]; then
-    die "Las contraseñas no coinciden"
-  fi
-
-  info ""
-  info "Configuración de cifrado LUKS2"
+  info "Configuración de cifrado LUKS2, contraseña:"
   LUKS_PASS=$(input_pass --prompt "Contraseña LUKS: " --header "Contraseña para cifrar el disco:")
   [[ -n "$LUKS_PASS" ]] || die "La contraseña LUKS es obligatoria"
 
+  info "Confirma la contraseña:"
   LUKS_PASS_CONFIRM=$(input_pass --prompt "Confirmar: " --header "Confirmar contraseña LUKS:")
   if [[ "$LUKS_PASS" != "$LUKS_PASS_CONFIRM" ]]; then
     die "Las contraseñas LUKS no coinciden"
