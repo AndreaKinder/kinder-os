@@ -29,6 +29,7 @@ INSTALL_STARTED=0
 INSTALL_FINISHED=0
 LUKS_OPENED=0
 MOUNTED=0
+CHECK_DBPATH=""
 
 # ── Logo ASCII ────────────────────────────────────────────────────────────────
 show_logo() {
@@ -119,6 +120,8 @@ input_pass() {
 cleanup() {
     local rc=$?
     trap - ERR EXIT INT TERM
+
+    [[ -n "${CHECK_DBPATH:-}" ]] && rm -rf "$CHECK_DBPATH"
 
     if [[ "$INSTALL_FINISHED" -eq 1 ]]; then
         return 0
@@ -259,12 +262,12 @@ resolve_packages() {
     local -a missing=()
     local p
 
-    if pacman -Sp --config "$cfg" -- "$@" >/dev/null 2>&1; then
+    if pacman -Sp --config "$cfg" --dbpath "$CHECK_DBPATH" -- "$@" >/dev/null 2>&1; then
         return 0
     fi
 
     for p in "$@"; do
-        pacman -Sp --config "$cfg" -- "$p" >/dev/null 2>&1 || missing+=("$p")
+        pacman -Sp --config "$cfg" --dbpath "$CHECK_DBPATH" -- "$p" >/dev/null 2>&1 || missing+=("$p")
     done
 
     if [[ ${#missing[@]} -gt 0 ]]; then
@@ -323,6 +326,8 @@ preflight() {
         die "No existe el archivo de configuración de pacman: $PACMAN_CONF"
     fi
 
+    init_check_db
+
     if [[ -d /sys/firmware/efi ]]; then
         BOOT_MODE="uefi"
         info "Modo de arranque: UEFI"
@@ -334,6 +339,15 @@ preflight() {
     LIVE_DISK="$(detect_live_device)"
     if [[ -n "$LIVE_DISK" ]]; then
         info "Medio live detectado en ${LIVE_DISK} (se excluirá de la lista)"
+    fi
+}
+
+init_check_db() {
+    CHECK_DBPATH="$(mktemp -d /tmp/kinder-check-db.XXXXXX)"
+    mkdir -p "${CHECK_DBPATH}/local" "${CHECK_DBPATH}/sync"
+    info "Sincronizando base de datos de paquetes para validación..."
+    if ! pacman -Sy --config "$PACMAN_CONF" --dbpath "$CHECK_DBPATH" --noconfirm >/dev/null; then
+        die "No se pudo sincronizar la base de datos de pacman ($PACMAN_CONF)"
     fi
 }
 
@@ -523,7 +537,7 @@ select_kernel() {
 
     local candidate
     for candidate in linux-cachyos linux; do
-        if pacman -Sp --config "$PACMAN_CONF" -- "$candidate" >/dev/null 2>&1; then
+        if pacman -Sp --config "$PACMAN_CONF" --dbpath "$CHECK_DBPATH" -- "$candidate" >/dev/null 2>&1; then
             KERNEL_PKG="$candidate"
             info "Kernel disponible: $KERNEL_PKG"
             return 0
@@ -552,7 +566,7 @@ validate_packages() {
     local -a missing_optional=()
     local opt
     for opt in "${OPTIONAL_CANDIDATES[@]+"${OPTIONAL_CANDIDATES[@]}"}"; do
-        if pacman -Sp --config "$PACMAN_CONF" -- "$opt" >/dev/null 2>&1; then
+        if pacman -Sp --config "$PACMAN_CONF" --dbpath "$CHECK_DBPATH" -- "$opt" >/dev/null 2>&1; then
             OPTIONAL_PACKAGES+=("$opt")
         else
             missing_optional+=("$opt")
@@ -565,7 +579,7 @@ validate_packages() {
 
     INSTALL_PACKAGES=("${PACKAGES[@]}")
     if [[ ${#OPTIONAL_PACKAGES[@]} -gt 0 ]]; then
-        if pacman -Sp --config "$PACMAN_CONF" -- "${PACKAGES[@]}" "${OPTIONAL_PACKAGES[@]}" >/dev/null 2>&1; then
+        if pacman -Sp --config "$PACMAN_CONF" --dbpath "$CHECK_DBPATH" -- "${PACKAGES[@]}" "${OPTIONAL_PACKAGES[@]}" >/dev/null 2>&1; then
             INSTALL_PACKAGES+=("${OPTIONAL_PACKAGES[@]}")
             dedup_array INSTALL_PACKAGES
             info "Paquetes opcionales disponibles: ${OPTIONAL_PACKAGES[*]}"

@@ -130,24 +130,29 @@ build_one() {
     cp -a "${src}/." "$build/"
 
     info "  construyendo ${pkg} con ${BUILDER}..."
+    local log_file="${build}/build.log"
     local -a built=()
     if [[ "$BUILDER" == "extra-x86_64-build" ]]; then
-        # extra-x86_64-build deja los .pkg.tar.* en el directorio actual
-        ( cd "$build" && extra-x86_64-build -- --noconfirm ) >/dev/null 2>&1 || {
-            warn "  extra-x86_64-build falló para ${pkg}"
+        # extra-x86_64-build pasa --syncdeps --noconfirm por defecto a makepkg
+        if ! ( cd "$build" && extra-x86_64-build ) >"$log_file" 2>&1; then
+            warn "  extra-x86_64-build falló para ${pkg} (últimas líneas):"
+            tail -n 20 "$log_file" >&2 || true
             return 1
-        }
+        fi
     else
-        ( cd "$build" && makepkg --noconfirm --syncdeps --force ) >/dev/null 2>&1 || {
-            warn "  makepkg falló para ${pkg}"
+        if ! ( cd "$build" && makepkg --noconfirm --syncdeps --force ) >"$log_file" 2>&1; then
+            warn "  makepkg falló para ${pkg} (últimas líneas):"
+            tail -n 20 "$log_file" >&2 || true
             return 1
-        }
+        fi
     fi
 
     local f
     for f in "$build"/*.pkg.tar.*; do
         [[ -e "$f" ]] || continue
-        [[ "$f" == *.sig ]] && continue
+        case "$f" in
+            *.sig|*.log) continue ;;
+        esac
         built+=("$f")
     done
 
@@ -180,12 +185,12 @@ refresh_db() {
         for f in "$REPO_DIR"/*.pkg.tar.*; do
             [[ -e "$f" ]] || continue
             case "$f" in
-                *.db*|*.files*|*.sig) continue ;;
+                *.db*|*.files*|*.sig|*.log) continue ;;
             esac
             pkgs+=("$f")
         done
         rm -f "${REPO_DIR}"/offline.db* "${REPO_DIR}"/offline.files*
-        repo-add -q "${REPO_DIR}/offline.db" "${pkgs[@]}"
+        repo-add -q "${REPO_DIR}/offline.db.tar.zst" "${pkgs[@]}"
         info "  offline.db regenerado con ${#pkgs[@]} paquetes"
     else
         info "Aún no hay offline.db; ejecuta ./scripts/setup-offline-repo.sh para generarlo"

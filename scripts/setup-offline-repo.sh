@@ -106,7 +106,7 @@ collect_packages() {
         for pkgfile in "$REPO_DIR"/*.pkg.tar.*; do
             [[ -e "$pkgfile" ]] || continue
             case "$pkgfile" in
-                *.db*|*.files*|*.sig) continue ;;
+                *.db*|*.files*|*.sig|*.log) continue ;;
             esac
             while IFS= read -r dep; do
                 dep="${dep%%[<>=:]*}"
@@ -151,14 +151,39 @@ download_packages() {
 
     [[ ${#available[@]} -gt 0 ]] || { error "Ningún paquete descargable"; exit 1; }
 
-    info "Descargando ${#available[@]} paquetes hacia ${REPO_DIR}..."
-    # -Sw descarga el paquete y sus dependencias sin instalar
-    if ! pacman -Sw --noconfirm --cachedir "$REPO_DIR" "${available[@]}"; then
+    local tmp_db dl_dir
+    tmp_db="$(mktemp -d /var/tmp/kinder-repo-db.XXXXXX)"
+    dl_dir="$(mktemp -d /var/tmp/kinder-repo-dl.XXXXXX)"
+    trap 'rm -rf -- "'"$tmp_db"'" "'"$dl_dir"'"' EXIT
+
+    # Base de datos local vacía para resolver TODAS las dependencias transitivas
+    # (sin esto pacman omite dependencias ya instaladas en el host).
+    mkdir -p "${tmp_db}/local"
+    ln -s /var/lib/pacman/sync "${tmp_db}/sync"
+
+    # DownloadUser=alpm necesita permisos de escritura en --cachedir y el repo
+    # vive bajo /home (0700). Descargamos en /var/tmp y movemos al repo.
+    chmod 0777 "$dl_dir"
+
+    info "Descargando ${#available[@]} paquetes (+ dependencias completas)..."
+    if ! pacman -Sw --noconfirm --dbpath "$tmp_db" --cachedir "$dl_dir" "${available[@]}"; then
         warn "La descarga en bloque falló; reintentando paquete a paquete..."
         for p in "${available[@]}"; do
-            pacman -Sw --noconfirm --cachedir "$REPO_DIR" "$p" 2>/dev/null ||
+            pacman -Sw --noconfirm --dbpath "$tmp_db" --cachedir "$dl_dir" "$p" 2>/dev/null ||
                 warn "  no se pudo descargar: $p"
         done
+    fi
+
+    local pkg
+    for pkg in "$dl_dir"/*.pkg.tar.*; do
+        [[ -e "$pkg" ]] || continue
+        case "$pkg" in
+            *.part|*.sig|*.log) continue ;;
+        esac
+        cp -f "$pkg" "${REPO_DIR}/"
+    done
+    if [[ -n "${SUDO_UID:-}" && -n "${SUDO_GID:-}" ]]; then
+        chown -R "${SUDO_UID}:${SUDO_GID}" "$REPO_DIR"
     fi
 }
 
@@ -168,7 +193,7 @@ build_repo() {
     for f in "$REPO_DIR"/*.pkg.tar.*; do
         [[ -e "$f" ]] || continue
         case "$f" in
-            *.db*|*.files*|*.sig) continue ;;
+            *.db*|*.files*|*.sig|*.log) continue ;;
         esac
         pkgs+=("$f")
     done
@@ -180,8 +205,12 @@ build_repo() {
 
     info "Generando base de datos del repositorio (${#pkgs[@]} paquetes)..."
     rm -f "${REPO_DIR}"/offline.db* "${REPO_DIR}"/offline.files*
-    # libalpm busca <repo>.db; repo-add detecta la compresión por el nombre
-    repo-add -q "${REPO_DIR}/offline.db" "${pkgs[@]}"
+    # repo-add exige extensión .db.tar.* y crea el enlace offline.db -> offline.db.tar.zst
+    repo-add -q "${REPO_DIR}/offline.db.tar.zst" "${pkgs[@]}"
+
+    if [[ -n "${SUDO_UID:-}" && -n "${SUDO_GID:-}" ]]; then
+        chown -R "${SUDO_UID}:${SUDO_GID}" "$REPO_DIR"
+    fi
 
     if [[ ! -e "${REPO_DIR}/offline.db" ]]; then
         error "repo-add no generó ${REPO_DIR}/offline.db"

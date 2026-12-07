@@ -22,7 +22,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 ISO_DIR="${REPO_ROOT}/iso"
 OUTPUT_DIR="${REPO_ROOT}/out"
-WORK_DIR="/tmp/kinder-os-build"
+WORK_DIR="${WORK_DIR:-/var/tmp/kinder-os-build}"
 
 # Fuente única de las listas de paquetes: packages/ (la copia dentro del perfil
 # de la ISO es un artefacto de build, no se versiona).
