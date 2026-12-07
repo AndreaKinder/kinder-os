@@ -1,0 +1,11 @@
+# Kinder OS - AUR packages (required)
+# These packages must be installed from the Arch User Repository
+
+# Voice transcription
+voxtype-bin
+
+# Virtual keyboard for Wayland
+wvkbd
+
+# Pi Code - Default system AI agent
+pi-coding-agent-bin

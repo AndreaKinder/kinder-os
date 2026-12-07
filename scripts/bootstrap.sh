@@ -83,91 +83,63 @@ while [[ $# -gt 0 ]]; do
 done
 
 # ── Listas de paquetes ────────────────────────────────────────────────────────
-# Core: todo lo necesario para pasar de CachyOS sin desktop a Niri funcional
-PACMAN_CORE=(
-    # Base, utilidades y gestión de dotfiles
-    git
-    base-devel
-    chezmoi
-    jq
-    ripgrep
-    fd
-    xdg-user-dirs
-    libnotify
+# Los paquetes se leen desde archivos pacman-*.txt si están disponibles
+# (en el repo kinder-os). Si no, se usan listas por defecto como fallback.
 
-    # Compositor Niri, XWayland, portales y Polkit
-    niri
-    xwayland-satellite
-    xdg-desktop-portal
-    xdg-desktop-portal-gtk
-    xdg-desktop-portal-gnome
-    polkit
-    mate-polkit
+PACKAGES_DIR=""
 
-    # Barra, lanzador, notificaciones, bloqueo, wallpaper, portapapeles, entrada
-    waybar
-    mako
-    fuzzel
-    swaybg
-    swaylock
-    swayidle
-    wl-clipboard
-    wl-clip-persist
-    cliphist
-    wtype
+# Buscar directorio de paquetes (repo local o ruta relativa al script)
+if [[ -n "${BASH_SOURCE[0]:-}" && -f "${BASH_SOURCE[0]}" ]]; then
+    _script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+    # Buscar en ../../packages/ (repo root) o ../../../packages/
+    for _candidate in "${_script_dir}/../../packages" "${_script_dir}/../../../packages" "/opt/packages"; do
+        if [[ -f "${_candidate}/pacman-core.txt" ]]; then
+            PACKAGES_DIR="$_candidate"
+            break
+        fi
+    done
+fi
 
-    # Terminal, shell, editores y monitorización
-    foot
-    fish
-    cachyos-fish-config
-    neovim
-    micro
-    btop
-    fastfetch
+_load_packages_from_file() {
+    local file="$1"
+    local -a result=()
+    if [[ -f "$file" ]]; then
+        while IFS= read -r line; do
+            [[ "$line" =~ ^#.*$ || -z "$line" ]] && continue
+            result+=("$line")
+        done < "$file"
+    fi
+    echo "${result[@]}"
+}
 
-    # Audio y multimedia (PipeWire + WirePlumber)
-    pipewire
-    pipewire-audio
-    pipewire-pulse
-    pipewire-alsa
-    wireplumber
-    gst-plugin-pipewire
-    playerctl
-
-    # Red, Bluetooth y perfiles de energía (usados por sysmenu)
-    networkmanager
-    bluez
-    bluez-utils
-    power-profiles-daemon
-
-    # Gestor de inicio de sesión TTY (estética tuigreet)
-    greetd
-    greetd-tuigreet
-
-    # Tipografías (estética TUI monocroma + iconos Nerd Font)
-    ttf-dejavu
-    ttf-meslo-nerd
-    awesome-terminal-fonts
-    noto-fonts
-    noto-fonts-emoji
-)
-
-# Aplicaciones de escritorio habituales (omitibles con --no-optional)
-PACMAN_OPTIONAL=(
-    zen-browser-bin
-    obsidian
-    firefoxpwa
-    espeak-ng
-)
-
-# Paquetes AUR (omitibles con --skip-aur o --no-optional)
-AUR_OPTIONAL=(
-    voxtype-bin
-    wvkbd
-)
-
-# Paquetes que no se encuentren en repos sync de pacman se redirigen a AUR
-AUR_FALLBACK=()
+if [[ -n "$PACKAGES_DIR" ]]; then
+    info "Leyendo paquetes desde: $PACKAGES_DIR"
+    # Core + compositor (niri por defecto en bootstrap) + terminal (foot por defecto)
+    PACMAN_CORE=($(_load_packages_from_file "${PACKAGES_DIR}/pacman-core.txt") \
+                 $(_load_packages_from_file "${PACKAGES_DIR}/pacman-niri.txt") \
+                 $(_load_packages_from_file "${PACKAGES_DIR}/pacman-foot.txt"))
+    PACMAN_OPTIONAL=()  # Ya incluidos en pacman-core.txt
+    AUR_OPTIONAL=($(_load_packages_from_file "${PACKAGES_DIR}/aur.txt"))
+else
+    # Fallback: listas hardcoded
+    PACMAN_CORE=(
+        git base-devel chezmoi jq ripgrep fd xdg-user-dirs libnotify
+        niri xwayland-satellite xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-gnome polkit mate-polkit
+        waybar mako fuzzel swaybg swaylock swayidle wl-clipboard wl-clip-persist cliphist wtype
+        foot fish cachyos-fish-config neovim micro btop fastfetch
+        pipewire pipewire-audio pipewire-pulse pipewire-alsa wireplumber gst-plugin-pipewire playerctl
+        networkmanager bluez bluez-utils power-profiles-daemon
+        greetd greetd-tuigreet
+        ttf-dejavu ttf-meslo-nerd awesome-terminal-fonts noto-fonts noto-fonts-emoji
+        github-cli lazygit ufw intel-media-driver vulkan-intel
+    )
+    PACMAN_OPTIONAL=(
+        zen-browser-bin obsidian firefoxpwa espeak-ng
+    )
+    AUR_OPTIONAL=(
+        voxtype-bin wvkbd pi-coding-agent-bin
+    )
+fi
 
 # ── 1. Comprobaciones previas ─────────────────────────────────────────────────
 preflight_checks() {
@@ -217,6 +189,7 @@ install_pacman_packages() {
         wanted+=("${PACMAN_OPTIONAL[@]}")
     fi
 
+    local -a aur_fallback=()
     local -a available=()
     local pkg
     for pkg in "${wanted[@]}"; do
@@ -224,9 +197,10 @@ install_pacman_packages() {
             available+=("$pkg")
         else
             warn "Paquete '$pkg' no está en los repos de pacman; se intentará vía AUR."
-            AUR_FALLBACK+=("$pkg")
+            aur_fallback+=("$pkg")
         fi
     done
+    AUR_FALLBACK=("${aur_fallback[@]}")
 
     if (( ${#available[@]} > 0 )); then
         run sudo pacman -S --needed --noconfirm "${available[@]}"
@@ -277,7 +251,7 @@ install_aur_packages() {
         return 0
     fi
 
-    local -a aur_pkgs=("${AUR_FALLBACK[@]}")
+    local -a aur_pkgs=("${aur_fallback[@]}")
     if (( ! NO_OPTIONAL )); then
         aur_pkgs+=("${AUR_OPTIONAL[@]}")
     fi
