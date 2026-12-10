@@ -1,0 +1,30 @@
+[0;1m  KINDER OS · INSTALADOR                                                                             [0;2mPASO 7/8  [0;35m███████░ [0m
+[0;1m 7 · CONFIGURACIÓN[0m                                                                                                      [0m
+[0;37m╭─ [0;1mERROR EN EL PASO 7 [0;37m─────────────────────────────────────────────────────────────────────────────────────────────────╮[0m
+[0;37m│                                                                                                                      │[0m
+[0;37m│ [0;31;1;7m  FALLÓ  [0m  mkinitcpio falló en el chroot (código 1)                                                                  [0;37m│[0m
+[0;37m│                                                                                                                      │[0m
+[0;37m│ [0mLos discos siguen montados en /mnt: no reinicies todavía.                                                            [0;37m│[0m
+[0;37m│ [0mCausa probable: hook sd-encrypt sin cryptsetup en el destino.                                                        [0;37m│[0m
+[0;37m│                                                                                                                      │[0m
+[0;37m╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+[0;34m╭─ [0;1mREGISTRO · ÚLTIMAS 4 LÍNEAS [0;34m────────────────────────────────────────────────────────────────────────────────────────╮[0m
+[0;34m│                                                                                                                      │[0m
+[0;34m│ [0;2m:: building image 'default'                                                                                          [0;34m│[0m
+[0;34m│ [0;31m:: ERROR: hook 'sd-encrypt' not found                                                                                [0;34m│[0m
+[0;34m│ [0;2m:: generating '/boot/initramfs-linux.img'                                                                            [0;34m│[0m
+[0;34m│ [0;31mmkinitcpio: fallo al generar imagen                                                                                  [0;34m│[0m
+[0;34m│                                                                                                                      │[0m
+[0;34m│                                                                                                                      │[0m
+[0;34m│                                                                                                                      │[0m
+[0;34m│                                                                                                                      │[0m
+[0;34m│                                                                                                                      │[0m
+[0;34m│                                                                                                                      │[0m
+[0;34m│                                                                                                                      │[0m
+[0;34m│                                                                                                                      │[0m
+[0;34m│                                                                                                                      │[0m
+[0;34m│                                                                                                                      │[0m
+[0;34m│                                                                                                                      │[0m
+[0;34m│                                                                                                                      │[0m
+[0;34m│[0;36mi [0mNada se perdió: el paso se repite sobre el mismo estado                                                             [0;34m│[0m
+[0;37;1m enter [0;2mreintentar paso  [0;37;1ml [0;2mregistro completo  [0;37;1mctrl+c [0;2msalir (limpia)                                                      [0m

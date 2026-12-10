@@ -1,0 +1,24 @@
+[0;1m  KINDER OS · INSTALADOR                                     [0;2mPASO 4/8  [0;35m████░░░░ [0m
+[0;1m 4 · RESUMEN[0m                                                                    [0m
+[0;37m╭─ [0;1mTODO LISTO PARA INSTALAR [0;37m───────────────────────────────────────────────────╮[0m
+[0;37m│                                                                              │[0m
+[0;37m│[0;1;7m > DISCO     [0;7m/dev/nvme0n1 · Samsung 980 · 476G   enter edita                  [0;37m│[0m
+[0;37m│ [0;2mCONTENIDO [0mahora: Windows 11 · NTFS · 476G                                    [0;37m│[0m
+[0;37m│ [0;2mHOSTNAME  [0mkindernos                                                          [0;37m│[0m
+[0;37m│ [0;2mUSUARIO   [0mandrea · shell fish                                                [0;37m│[0m
+[0;37m│ [0;2mSISTEMA   [0mniri + foot · btrfs + LUKS2                                        [0;37m│[0m
+[0;37m│ [0;2mARRANQUE  [0msystemd-boot (UEFI)                                                [0;37m│[0m
+[0;37m│ [0;2mKERNEL    [0mlinux-cachyos (autodetectado)                                      [0;37m│[0m
+[0;37m│ [0;2mPAQUETES  [0m214 obligatorios · 12 opcionales AUR                               [0;37m│[0m
+[0;37m│                                                                              │[0m
+[0;37m│ [0;35mNada se ha escrito todavía; instalar pide confirmación final.                [0;37m│[0m
+[0;37m╰──────────────────────────────────────────────────────────────────────────────╯[0m
+[0;34m╭─ [0;1mEL DISCO HOY (se borra) [0;34m────────────────────────────────────────────────────╮[0m
+[0;34m│ [0mnvme0n1 · 476G                                                               [0;34m│[0m
+[0;34m│ [0;35m├── [0mp1 · ESP · 100M · FAT32                                                  [0;34m│[0m
+[0;34m│ [0;35m└── [0mp5 · Windows C: · 475G · NTFS                                            [0;34m│[0m
+[0;34m│                                                                              │[0m
+[0;34m│                                                                              │[0m
+[0;34m│                                                                              │[0m
+[0;34m│                                                                              │[0m
+[0;37;1m ↑↓ [0;2mcampo  [0;37;1menter [0;2meditar  [0;37;1mi [0;2minstalar                                     [0;37;1m? [0;2mayuda [0m

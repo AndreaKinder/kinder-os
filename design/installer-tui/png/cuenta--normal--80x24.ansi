@@ -1,0 +1,24 @@
+[0;1m  KINDER OS · INSTALADOR                                     [0;2mPASO 2/8  [0;35m██░░░░░░ [0m
+[0;1m 2 · CUENTA[0m                                                                     [0m
+[0;37m╭─ [0;1mUSUARIO Y SECRETS [0;37m──────────────────────────────────────────────────────────╮[0m
+[0;37m│                                                                              │[0m
+[0;37m│ [0;2mUSUARIO     andrea                                                           [0;37m│[0m
+[0;37m│ [0;2mHOSTNAME    kindernos                                                        [0;37m│[0m
+[0;37m│ [0;2mCONTRASEÑA  ********                                                         [0;37m│[0m
+[0;37m│[0;1;7m CONFIRMAR   [0;7m(repítela) ← edita                                               [0;37m│[0m
+[0;37m│ [0;2mLUKS        ********                                                         [0;37m│[0m
+[0;37m│ [0;2mLUKS CONF.  ********                                                         [0;37m│[0m
+[0;37m│                                                                              │[0m
+[0;37m│ [0;35mLa contraseña de LUKS cifra el disco completo (LUKS2).                       [0;37m│[0m
+[0;37m│                                                                              │[0m
+[0;37m╰──────────────────────────────────────────────────────────────────────────────╯[0m
+[0;34m╭─ [0;1mREGLAS [0;34m─────────────────────────────────────────────────────────────────────╮[0m
+[0;34m│                                                                              │[0m
+[0;34m│ [0;35m· usuario: minúsculas, dígitos, «-» y «_»; no empieza por dígito             [0;34m│[0m
+[0;34m│ [0;35m· hostname: RFC 1123, máx. 63 caracteres                                     [0;34m│[0m
+[0;34m│ [0;35m· contraseñas: mínimo 8 caracteres                                           [0;34m│[0m
+[0;34m│ [0;35m· la contraseña de LUKS se pide aparte del usuario                           [0;34m│[0m
+[0;34m│                                                                              │[0m
+[0;34m│                                                                              │[0m
+[0;34m│[0mMínimo 8 caracteres · solo minúsculas en el usuario                           [0;34m│[0m
+[0;37;1m ↑↓ [0;2mcampo  [0;37;1menter [0;2meditar  [0;37;1mesc [0;2matrás                                      [0;37;1m? [0;2mayuda [0m

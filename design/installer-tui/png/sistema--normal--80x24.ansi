@@ -1,0 +1,24 @@
+[0;1m  KINDER OS · INSTALADOR                                     [0;2mPASO 3/8  [0;35m███░░░░░ [0m
+[0;1m 3 · SISTEMA[0m                                                                    [0m
+[0;37m╭─ [0;1mCOMPOSITOR · TERMINAL · DISCO · ARRANQUE [0;37m───────────────────────────────────╮[0m
+[0;37m│                                                                              │[0m
+[0;37m│[0;1;7m COMPOSITOR [0;7mniri  ◂ ▸                                                         [0;37m│[0m
+[0;37m│ [0;2mTERMINAL   [0mfoot  [0;35m◂ ▸                                                         [0;37m│[0m
+[0;37m│ [0;2mARCHIVOS   [0mbtrfs + LUKS2  [0;35m◂ ▸                                                [0;37m│[0m
+[0;37m│ [0;2mARRANQUE   [0msystemd-boot (UEFI)  [0;35m◂ ▸                                          [0;37m│[0m
+[0;37m│                                                                              │[0m
+[0;37m│                                                                              │[0m
+[0;37m╰──────────────────────────────────────────────────────────────────────────────╯[0m
+[0;34m╭─ [0;1mSE INSTALARÁN [0;34m──────────────────────────────────────────────────────────────╮[0m
+[0;34m│                                                                              │[0m
+[0;34m│ [0;2mniri          [0m45 paquetes · session niri                                     [0;34m│[0m
+[0;34m│ [0;2mfoot          [0m12 paquetes · terminfo foot-terminfo                           [0;34m│[0m
+[0;34m│ [0;2mbtrfs         [0mbtrfs-progs + subvolúmenes @ @home @log @pkg                   [0;34m│[0m
+[0;34m│ [0;2msystemd-boot  [0msin grub · entradas con microcódigo                            [0;34m│[0m
+[0;34m│                                                                              │[0m
+[0;34m│ [0;35mEl gestor de arranque cae a GRUB si el medio arranca en modo BIOS.           [0;34m│[0m
+[0;34m│                                                                              │[0m
+[0;34m│                                                                              │[0m
+[0;34m│                                                                              │[0m
+[0;34m│[0mSolo GRUB está disponible en modo BIOS                                        [0;34m│[0m
+[0;37;1m ↑↓ [0;2mcampo  [0;37;1m◂▸ [0;2mcambiar  [0;37;1mesc [0;2matrás                                        [0;37;1m? [0;2mayuda [0m

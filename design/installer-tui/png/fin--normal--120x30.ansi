@@ -1,0 +1,30 @@
+[0;1m  KINDER OS · INSTALADOR                                                                             [0;2mPASO 8/8  [0;35m████████ [0m
+[0;1m 8 · LISTO[0m                                                                                                              [0m
+[0;37m╭─ [0;1mINSTALACIÓN COMPLETADA [0;37m─────────────────────────────────────────────────────────────────────────────────────────────╮[0m
+[0;37m│                                                                                                                      │[0m
+[0;37m│ [0;32;1m✓ [0;1mKinder OS instalado                                                                                                [0;37m│[0m
+[0;37m│                                                                                                                      │[0m
+[0;37m│ [0;2mDESTINO   [0m/dev/nvme0n1 · systemd-boot · LUKS2                                                                        [0;37m│[0m
+[0;37m│ [0;2mUSUARIO   [0mandrea                                                                                                     [0;37m│[0m
+[0;37m│ [0;2mKERNEL    [0mlinux-cachyos                                                                                              [0;37m│[0m
+[0;37m│                                                                                                                      │[0m
+[0;37m│ [0;35mDiscos desmontados, LUKS cerrado y sincronizado.                                                                     [0;37m│[0m
+[0;37m│ [0;35mPuedes retirar el medio live antes de reiniciar.                                                                     [0;37m│[0m
+[0;37m╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+[0;34m╭─ [0;1mQUÉ SIGUE [0;34m──────────────────────────────────────────────────────────────────────────────────────────────────────────╮[0m
+[0;34m│                                                                                                                      │[0m
+[0;34m│ [0;2mARRANQUE    [0mtuigreet → sesión niri                                                                                   [0;34m│[0m
+[0;34m│ [0;2mACTUALIZAR  [0mpacman -Syu                                                                                              [0;34m│[0m
+[0;34m│ [0;2mDOTFILES    [0m~/.config desplegado desde el medio                                                                      [0;34m│[0m
+[0;34m│ [0;2mNOTAS       [0m~/Notas · bóveda lista en el primer arranque                                                             [0;34m│[0m
+[0;34m│                                                                                                                      │[0m
+[0;34m│                                                                                                                      │[0m
+[0;34m│                                                                                                                      │[0m
+[0;34m│                                                                                                                      │[0m
+[0;34m│                                                                                                                      │[0m
+[0;34m│                                                                                                                      │[0m
+[0;34m│                                                                                                                      │[0m
+[0;34m│                                                                                                                      │[0m
+[0;34m│                                                                                                                      │[0m
+[0;34m│[0;32m✓ [0m8/8 pasos completados                                                                                               [0;34m│[0m
+[0;37;1m enter [0;2mreiniciar ahora  [0;37;1mesc [0;2msalir sin reiniciar                                                                         [0m
