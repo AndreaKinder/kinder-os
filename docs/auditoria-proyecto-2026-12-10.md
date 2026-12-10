@@ -2,7 +2,7 @@
 
 **Fecha:** 2026-12-10
 **Alcance:** instalador (`iso/airootfs/root/install.sh`), scripts de build (`scripts/`), listas de paquetes (`packages/`), perfil ISO (`iso/`), skel de configuraciones, docs.
-**Estado del repo:** commit `2f8027d`. El código (`install.sh`, `scripts/`, `packages/`, `iso/`) no ha cambiado desde `c459496` — toda la auditoría de código sigue vigente; lo nuevo del día es el design system del instalador TUI (ver §7). Sin commitear: `design/installer-tui/DESIGN.md`, `design/installer-tui/png/`, `skills-lock.json` y los docs de hoy (`docs/auditoria-proyecto-2026-12-10.md`, `docs/plan-correcciones-offline.md`). Repo offline local de 531 paquetes (1.7 GB, no versionado).
+**Estado del repo:** commit `a0505ad` (fin del día). El código (`install.sh`, `scripts/`, `packages/`, `iso/`) no ha cambiado desde `c459496` — toda la auditoría de código sigue vigente; lo nuevo del día es el design system del instalador TUI (`2f8027d` y `a0505ad`, ver §7). Los docs de hoy (`auditoria-proyecto-2026-12-10.md`, `plan-correcciones-offline.md`, `plan-correcciones-sistema.md`) y el resto de ficheros del diseño están commiteados en `cd3ab58`/`a0505ad`. Repo offline local de 531 paquetes (1.7 GB, no versionado).
 
 ---
 
@@ -110,7 +110,7 @@ Detalle completo y evidencia en `plan-correcciones-offline.md`. Resumen:
 Commit `2f8027d` añade `design/installer-tui/` — el rediseño completo del instalador (bash + gum) como diseño, aún sin implementar en código:
 
 - **Qué es**: asistente one-shot a pantalla completa en tty1, "tarjeta por fase" (cabecera de marca + progreso de segmentos + cuerpo + keybar), 8 pasos: DISCO → CUENTA → SISTEMA → RESUMEN (+ overlay CONFIRMAR) → PARTICIÓN/PAQUETES/CONFIGURACIÓN → PROGRESO → FALLO → FIN, más pantalla `toosmall` bajo 80×24.
-- **Contenido del commit**: 23 frames mock (`frames/*.mock`, estados normal/empty/error/busy × 80×24 y 120×30), galería navegable (`gallery.html`), generador (`gen_frames.py`), tema `nothing-dark.json` (16 colores fbcon, 27/27 contrastes a depth 16). Sin commitear: `DESIGN.md` (spec completa: flujo, keymap, decisiones) y `png/` (+`.ansi`).
+- **Contenido del commit**: 23 frames mock (`frames/*.mock`, estados normal/empty/error/busy × 80×24 y 120×30), galería navegable (`gallery.html`), generador (`gen_frames.py`), tema `nothing-dark.json` (16 colores fbcon, 27/27 contrastes a depth 16). Commiteado en `a0505ad` tras la auditoría: `DESIGN.md` (spec completa: flujo, keymap, decisiones) y `png/` (+`.ansi`).
 - **Problemas del instalador actual que el diseño resuelve** (todo pendiente de implementar): validación con `die` → re-preguntar por campo; `esc` = atrás en vez de abortar; resumen editable campo a campo; gauge + cola de registro + roster con duraciones para el pacstrap; fin del logo ASCII que desborda 80×24; errata "Confirama" y copy EN/ES mezclado (§4).
 - **Decisión de producto que cierra**: auto-lanzar el instalador en el login de tty1 y reservar la tty para él (coherente con el README y con la Fase 5 de `plan-correcciones-offline.md`).
 - **Preguntas abiertas del diseño** (DESIGN.md §8): confirmar test card de capacidades en la ISO, ruta de log superviviente al reinicio, y fijar gum como dependencia (el fallback numerado solo cubre menús, no formularios).
