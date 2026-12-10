@@ -1,0 +1,42 @@
+#! tui-mockup 1
+#! size: 120x30
+#! caps: attrs=bold,inverse colors=16 glyphs=unicode widgets=prompt,menu,form,progress,modal source=code
+#! title: Instalador Kinder OS · progreso
+#! state: busy
+#! theme: /home/andrea/Proyectos/kinderOS/design/installer-tui/nothing-dark.json
+#! note: porcentaje, tiempos y líneas de registro: ejemplo inventado
+#! region r1 header 0,0,120,1
+#! region r2 log 0,7,44,21 REGISTRO EN VIVO
+#! region r3 list 45,7,75,21 PASOS (8)
+#! region r4 keybar 0,29,120,1
+#! selected r3 5
+{fg.title bold on:statusbar.bg}  KINDER OS · INSTALADOR                                                                             {/}{fg.muted on:statusbar.bg}PASO 6/8  {/}{accent.secondary on:statusbar.bg}██████░░ {/}
+{fg.title bold} 6 · PAQUETES{/}
+{accent.primary bold}  ● {/}{fg.default}instalando linux-cachyos-6.12.4-2{/}
+
+{ramp.low}  █████████████████████████████{/}{fg.faint}░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  {/}{fg.default}42%                                    {/}{fg.faint}4 min{/}
+
+
+{border.default on:bg.surface}╭─ {/}{fg.title bold on:bg.surface}REGISTRO EN VIVO {/}{border.default on:bg.surface}───────────────────────╮{/}{border.default} ╭─ {/}{fg.title bold}PASOS (8) {/}{border.default}─────────────────────────────────────────────────────────────╮{/}
+{border.default on:bg.surface}│                                          │{/}{border.default} │                                                                         │{/}
+{border.default on:bg.surface}│ {/}{fg.faint on:bg.surface}(212/214) {/}{fg.muted on:bg.surface}cachyos-keyring 2.0.5          {/}{border.default on:bg.surface}│{/}{border.default} │ {/}{status.success}✓ {/}{fg.muted}1 · disco{/}{fg.faint}·······················································  0:12{/}{border.default}│{/}
+{border.default on:bg.surface}│ {/}{fg.faint on:bg.surface}(211/214) {/}{fg.muted on:bg.surface}cachyos-fish-config 1.2.0      {/}{border.default on:bg.surface}│{/}{border.default} │ {/}{status.success}✓ {/}{fg.muted}2 · cuenta{/}{fg.faint}······················································  0:31{/}{border.default}│{/}
+{border.default on:bg.surface}│ {/}{fg.faint on:bg.surface}(210/214) {/}{fg.muted on:bg.surface}linux-cachyos headers          {/}{border.default on:bg.surface}│{/}{border.default} │ {/}{status.success}✓ {/}{fg.muted}3 · sistema{/}{fg.faint}·····················································  0:07{/}{border.default}│{/}
+{border.default on:bg.surface}│ {/}{fg.faint on:bg.surface}(209/214) {/}{fg.muted on:bg.surface}nvidia-utils (opcional)        {/}{border.default on:bg.surface}│{/}{border.default} │ {/}{status.success}✓ {/}{fg.muted}4 · resumen{/}{fg.faint}·····················································  0:44{/}{border.default}│{/}
+{border.default on:bg.surface}│ {/}{fg.faint on:bg.surface}(208/214) {/}{fg.muted on:bg.surface}zen-browser-bin (opcional)     {/}{border.default on:bg.surface}│{/}{border.default} │ {/}{status.success}✓ {/}{fg.muted}5 · partición{/}{fg.faint}···················································  1:06{/}{border.default}│{/}
+{border.default on:bg.surface}│ {/}{fg.faint on:bg.surface}14:02:01  resolviendo dependencias       {/}{border.default on:bg.surface}│{/}{border.default} │ {/}{status.success}● {/}{fg.default bold}6 · paquetes{/}{fg.faint}····················································  4:12{/}{border.default}│{/}
+{border.default on:bg.surface}│                                          │{/}{border.default} │ {/}{fg.faint}· 7 · configuración··················································  —{/}{border.default}│{/}
+{border.default on:bg.surface}│                                          │{/}{border.default} │ {/}{fg.faint}· 8 · listo··························································  —{/}{border.default}│{/}
+{border.default on:bg.surface}│                                          │{/}{border.default} │                                                                         │{/}
+{border.default on:bg.surface}│                                          │{/}{border.default} │                                                                         │{/}
+{border.default on:bg.surface}│                                          │{/}{border.default} │                                                                         │{/}
+{border.default on:bg.surface}│                                          │{/}{border.default} │                                                                         │{/}
+{border.default on:bg.surface}│                                          │{/}{border.default} │                                                                         │{/}
+{border.default on:bg.surface}│                                          │{/}{border.default} │                                                                         │{/}
+{border.default on:bg.surface}│                                          │{/}{border.default} │                                                                         │{/}
+{border.default on:bg.surface}│                                          │{/}{border.default} │                                                                         │{/}
+{border.default on:bg.surface}│                                          │{/}{border.default} │                                                                         │{/}
+{border.default on:bg.surface}│                                          │{/}{border.default} │                                                                         │{/}
+{border.default on:bg.surface}╰──────────────────────────────────────────╯{/}{border.default} ╰─────────────────────────────────────────────────────────────────────────╯{/}
+{fg.default} No apagues el equipo durante la instalación{/}
+{keyhint.key bold on:statusbar.bg} l {/}{keyhint.desc on:statusbar.bg}registro completo  {/}{keyhint.key bold on:statusbar.bg}ctrl+c {/}{keyhint.desc on:statusbar.bg}cancelar (limpia)                                                                          {/}

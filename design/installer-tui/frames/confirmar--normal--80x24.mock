@@ -1,0 +1,35 @@
+#! tui-mockup 1
+#! size: 80x24
+#! caps: attrs=bold,inverse colors=16 glyphs=unicode widgets=prompt,menu,form,progress,modal source=code
+#! title: Instalador Kinder OS · confirmar
+#! state: normal
+#! theme: /home/andrea/Proyectos/kinderOS/design/installer-tui/nothing-dark.json
+#! note: resumen atenuado bajo el modal; datos de ejemplo
+#! region r1 header 0,0,80,1
+#! region r2 form 0,2,80,22 TODO LISTO PARA INSTALAR
+#! region r3 modal 12,7,56,9 ¿INSTALAR AHORA?
+#! focus r3
+{fg.faint}  KINDER OS · INSTALADOR                                     PASO 4/8  ████░░░░{/}
+{fg.faint} 4 · RESUMEN{/}
+{fg.faint}╭─ TODO LISTO PARA INSTALAR ───────────────────────────────────────────────────╮{/}
+{fg.faint}│                                                                              │{/}
+{fg.faint}│ DISCO        /dev/nvme0n1 · Samsung 980 · 476G                               │{/}
+{fg.faint}│ HOSTNAME     kindernos                                                       │{/}
+{fg.faint}│ USUARIO      andrea                                                          │{/}
+{fg.faint}│           {/}{border.focus on:bg.overlay}╭─ {/}{fg.title bold on:bg.overlay}¿INSTALAR AHORA? {/}{border.focus on:bg.overlay}───────────────────────────────────╮{/}{fg.faint}           │{/}
+{fg.faint}│           {/}{border.focus on:bg.overlay}│ {/}{fg.on-accent bold on:status.error} SE BORRA {/}{fg.default bold on:bg.overlay}  /dev/nvme0n1                             {/}{border.focus on:bg.overlay}│{/}{fg.faint}           │{/}
+{fg.faint}│           {/}{border.focus on:bg.overlay}│ {/}{fg.default on:bg.overlay}Se perderá todo, sin recuperación.                   {/}{border.focus on:bg.overlay}│{/}{fg.faint}           │{/}
+{fg.faint}│           {/}{border.focus on:bg.overlay}│ {/}{fg.faint on:bg.overlay}(ahora: Windows 11 · NTFS · 476G)                    {/}{border.focus on:bg.overlay}│{/}{fg.faint}           │{/}
+{fg.faint}│           {/}{border.focus on:bg.overlay}│                                                      │{/}{fg.faint}           │{/}
+{fg.faint}│           {/}{border.focus on:bg.overlay}│ {/}{fg.default on:bg.overlay}El nuevo sistema arrancará desde el disco.           {/}{border.focus on:bg.overlay}│{/}{fg.faint}           │{/}
+{fg.faint}│           {/}{border.focus on:bg.overlay}│                                                      │{/}{fg.faint}           │{/}
+{fg.faint}│           {/}{border.focus on:bg.overlay}│ {/}{keyhint.key bold on:bg.overlay}enter {/}{keyhint.desc on:bg.overlay}instalar  {/}{keyhint.key bold on:bg.overlay}esc {/}{keyhint.desc on:bg.overlay}volver                           {/}{border.focus on:bg.overlay}│{/}{fg.faint}           │{/}
+{fg.faint}│           {/}{border.focus on:bg.overlay}╰──────────────────────────────────────────────────────╯{/}{fg.faint}           │{/}
+{fg.faint}│                                                                              │{/}
+{fg.faint}│                                                                              │{/}
+{fg.faint}│                                                                              │{/}
+{fg.faint}│                                                                              │{/}
+{fg.faint}│                                                                              │{/}
+{fg.faint}│                                                                              │{/}
+{fg.faint}│                                                                              │{/}
+{fg.faint}╰──────────────────────────────────────────────────────────────────────────────╯{/}

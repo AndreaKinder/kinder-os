@@ -1,0 +1,42 @@
+#! tui-mockup 1
+#! size: 120x30
+#! caps: attrs=bold,inverse colors=16 glyphs=unicode widgets=prompt,menu,form,progress,modal source=code
+#! title: Instalador Kinder OS · fin
+#! state: normal
+#! theme: /home/andrea/Proyectos/kinderOS/design/installer-tui/nothing-dark.json
+#! note: valores y ruta de post-instalación: ejemplo
+#! region r1 header 0,0,120,1
+#! region r2 panel 0,2,120,11 INSTALACIÓN COMPLETADA
+#! region r3 panel 0,13,120,17 QUÉ SIGUE
+#! region r4 keybar 0,29,120,1
+#! focus r2
+{fg.title bold on:statusbar.bg}  KINDER OS · INSTALADOR                                                                             {/}{fg.muted on:statusbar.bg}PASO 8/8  {/}{accent.secondary on:statusbar.bg}████████ {/}
+{fg.title bold} 8 · LISTO{/}
+{border.focus}╭─ {/}{fg.title bold}INSTALACIÓN COMPLETADA {/}{border.focus}─────────────────────────────────────────────────────────────────────────────────────────────╮{/}
+{border.focus}│                                                                                                                      │{/}
+{border.focus}│ {/}{status.success bold}✓ {/}{fg.title bold}Kinder OS instalado                                                                                                {/}{border.focus}│{/}
+{border.focus}│                                                                                                                      │{/}
+{border.focus}│ {/}{fg.muted}DESTINO   {/}{fg.default}/dev/nvme0n1 · systemd-boot · LUKS2                                                                        {/}{border.focus}│{/}
+{border.focus}│ {/}{fg.muted}USUARIO   {/}{fg.default}andrea                                                                                                     {/}{border.focus}│{/}
+{border.focus}│ {/}{fg.muted}KERNEL    {/}{fg.default}linux-cachyos                                                                                              {/}{border.focus}│{/}
+{border.focus}│                                                                                                                      │{/}
+{border.focus}│ {/}{fg.faint}Discos desmontados, LUKS cerrado y sincronizado.                                                                     {/}{border.focus}│{/}
+{border.focus}│ {/}{fg.faint}Puedes retirar el medio live antes de reiniciar.                                                                     {/}{border.focus}│{/}
+{border.focus}╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯{/}
+{border.default on:bg.surface}╭─ {/}{fg.title bold on:bg.surface}QUÉ SIGUE {/}{border.default on:bg.surface}──────────────────────────────────────────────────────────────────────────────────────────────────────────╮{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│ {/}{fg.muted on:bg.surface}ARRANQUE    {/}{fg.default on:bg.surface}tuigreet → sesión niri                                                                                   {/}{border.default on:bg.surface}│{/}
+{border.default on:bg.surface}│ {/}{fg.muted on:bg.surface}ACTUALIZAR  {/}{fg.default on:bg.surface}pacman -Syu                                                                                              {/}{border.default on:bg.surface}│{/}
+{border.default on:bg.surface}│ {/}{fg.muted on:bg.surface}DOTFILES    {/}{fg.default on:bg.surface}~/.config desplegado desde el medio                                                                      {/}{border.default on:bg.surface}│{/}
+{border.default on:bg.surface}│ {/}{fg.muted on:bg.surface}NOTAS       {/}{fg.default on:bg.surface}~/Notas · bóveda lista en el primer arranque                                                             {/}{border.default on:bg.surface}│{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│{/}{status.success on:bg.surface}✓ {/}{fg.default on:bg.surface}8/8 pasos completados                                                                                               {/}{border.default on:bg.surface}│{/}
+{keyhint.key bold on:statusbar.bg} enter {/}{keyhint.desc on:statusbar.bg}reiniciar ahora  {/}{keyhint.key bold on:statusbar.bg}esc {/}{keyhint.desc on:statusbar.bg}salir sin reiniciar                                                                         {/}

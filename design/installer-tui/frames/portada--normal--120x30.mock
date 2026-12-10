@@ -1,0 +1,41 @@
+#! tui-mockup 1
+#! size: 120x30
+#! caps: attrs=bold,inverse colors=16 glyphs=unicode widgets=prompt,menu,form,progress,modal source=code
+#! title: Instalador Kinder OS · portada
+#! state: normal
+#! theme: /home/andrea/Proyectos/kinderOS/design/installer-tui/nothing-dark.json
+#! note: datos de comprobaciones, medio y disco: valores de ejemplo del preflight real (install.sh L310)
+#! region r1 header 0,0,120,1
+#! region r2 panel 77,11,43,19 MEDIO LIVE
+#! region r3 panel 0,11,76,19 COMPROBACIONES PREVIAS (6)
+#! region r4 keybar 0,29,120,1
+{fg.title bold on:statusbar.bg}  KINDER OS · INSTALADOR                                                                                        {/}{fg.muted on:statusbar.bg}v1.0.0  {/}
+
+
+{fg.title bold}                                      █   █ ███ █   █ ███  ████ ████    ███   ████{/}
+{fg.title bold}                                      █  █   █  ██  █ █  █ █    █  █   █   █ █{/}
+{fg.title bold}                                      ██     █  █ █ █ █  █ ███  ████   █   █  ███{/}
+{fg.title bold}                                      █  █   █  █  ██ █  █ █    █ █    █   █     █{/}
+{fg.title bold}                                      █   █ ███ █   █ ███  ████ █  █    ███  ████{/}
+
+
+
+{border.default on:bg.surface}╭─ {/}{fg.title bold on:bg.surface}COMPROBACIONES PREVIAS (6) {/}{border.default on:bg.surface}─────────────────────────────────────────────╮{/} {border.default on:bg.surface}╭─ {/}{fg.title bold on:bg.surface}MEDIO LIVE {/}{border.default on:bg.surface}────────────────────────────╮{/}
+{border.default on:bg.surface}│ {/}{status.success on:bg.surface}✓ {/}{fg.muted on:bg.surface}Ejecutando como root{/}{fg.faint on:bg.surface}············································  root {/}{border.default on:bg.surface}│{/} {border.default on:bg.surface}│                                         │{/}
+{border.default on:bg.surface}│ {/}{status.success on:bg.surface}✓ {/}{fg.muted on:bg.surface}Herramientas del medio live{/}{fg.faint on:bg.surface}····································  14/14 {/}{border.default on:bg.surface}│{/} {border.default on:bg.surface}│ {/}{fg.muted on:bg.surface}ISO     {/}{fg.default on:bg.surface}kinder-os-2026.12.07            {/}{border.default on:bg.surface}│{/}
+{border.default on:bg.surface}│ {/}{status.success on:bg.surface}✓ {/}{fg.muted on:bg.surface}Repositorio offline{/}{fg.faint on:bg.surface}········································  /opt/repo {/}{border.default on:bg.surface}│{/} {border.default on:bg.surface}│ {/}{fg.muted on:bg.surface}KERNEL  {/}{fg.default on:bg.surface}live 6.12.4-cachyos             {/}{border.default on:bg.surface}│{/}
+{border.default on:bg.surface}│ {/}{status.success on:bg.surface}✓ {/}{fg.muted on:bg.surface}Modo de arranque{/}{fg.faint on:bg.surface}················································  UEFI {/}{border.default on:bg.surface}│{/} {border.default on:bg.surface}│ {/}{fg.muted on:bg.surface}RAM     {/}{fg.default on:bg.surface}16 GiB                          {/}{border.default on:bg.surface}│{/}
+{border.default on:bg.surface}│ {/}{status.success on:bg.surface}✓ {/}{fg.muted on:bg.surface}Medio live excluido de discos{/}{fg.faint on:bg.surface}·······························  /dev/sda {/}{border.default on:bg.surface}│{/} {border.default on:bg.surface}│ {/}{fg.muted on:bg.surface}RED     {/}{fg.default on:bg.surface}conectada (eth0)                {/}{border.default on:bg.surface}│{/}
+{border.default on:bg.surface}│ {/}{status.success on:bg.surface}✓ {/}{fg.muted on:bg.surface}Discos disponibles para instalar{/}{fg.faint on:bg.surface}···································  1 {/}{border.default on:bg.surface}│{/} {border.default on:bg.surface}│ {/}{fg.muted on:bg.surface}TTY     {/}{fg.default on:bg.surface}tty1 · eurlatgr                 {/}{border.default on:bg.surface}│{/}
+{border.default on:bg.surface}│ {/}{status.success on:bg.surface}✓ {/}{fg.muted on:bg.surface}gum presente (menús interactivos){/}{fg.faint on:bg.surface}······························  1.2.7 {/}{border.default on:bg.surface}│{/} {border.default on:bg.surface}│                                         │{/}
+{border.default on:bg.surface}│ {/}{status.success on:bg.surface}✓ {/}{fg.muted on:bg.surface}Consola tty1 · 16 colores{/}{fg.faint on:bg.surface}···································  eurlatgr {/}{border.default on:bg.surface}│{/} {border.default on:bg.surface}│                                         │{/}
+{border.default on:bg.surface}│ {/}{fg.faint on:bg.surface}Los datos del disco y del medio se detectan al arrancar.                 {/}{border.default on:bg.surface}│{/} {border.default on:bg.surface}│                                         │{/}
+{border.default on:bg.surface}│                                                                          │{/} {border.default on:bg.surface}│                                         │{/}
+{border.default on:bg.surface}│                                                                          │{/} {border.default on:bg.surface}│                                         │{/}
+{border.default on:bg.surface}│                                                                          │{/} {border.default on:bg.surface}│                                         │{/}
+{border.default on:bg.surface}│                                                                          │{/} {border.default on:bg.surface}│                                         │{/}
+{border.default on:bg.surface}│                                                                          │{/} {border.default on:bg.surface}│                                         │{/}
+{border.default on:bg.surface}│                                                                          │{/} {border.default on:bg.surface}│                                         │{/}
+{border.default on:bg.surface}│                                                                          │{/} {border.default on:bg.surface}│                                         │{/}
+{border.default on:bg.surface}│                                                                          │{/} {border.default on:bg.surface}│                                         │{/}
+{keyhint.key bold on:statusbar.bg} enter {/}{keyhint.desc on:statusbar.bg}comenzar                                                                                                 {/}{keyhint.key bold on:statusbar.bg}? {/}{keyhint.desc on:statusbar.bg}ayuda {/}

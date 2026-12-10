@@ -1,0 +1,36 @@
+#! tui-mockup 1
+#! size: 80x24
+#! caps: attrs=bold,inverse colors=16 glyphs=unicode widgets=prompt,menu,form,progress,modal source=code
+#! title: Instalador Kinder OS · cuenta
+#! state: normal
+#! theme: /home/andrea/Proyectos/kinderOS/design/installer-tui/nothing-dark.json
+#! note: valores del formulario: ejemplo inventado
+#! region r1 header 0,0,80,1
+#! region r2 form 0,2,80,12 USUARIO Y SECRETS
+#! region r3 panel 0,14,80,10 REGLAS
+#! region r4 keybar 0,23,80,1
+#! focus r2
+{fg.title bold on:statusbar.bg}  KINDER OS · INSTALADOR                                     {/}{fg.muted on:statusbar.bg}PASO 2/8  {/}{accent.secondary on:statusbar.bg}██░░░░░░ {/}
+{fg.title bold} 2 · CUENTA{/}
+{border.focus}╭─ {/}{fg.title bold}USUARIO Y SECRETS {/}{border.focus}──────────────────────────────────────────────────────────╮{/}
+{border.focus}│                                                                              │{/}
+{border.focus}│ {/}{fg.muted}USUARIO     andrea                                                           {/}{border.focus}│{/}
+{border.focus}│ {/}{fg.muted}HOSTNAME    kindernos                                                        {/}{border.focus}│{/}
+{border.focus}│ {/}{fg.muted}CONTRASEÑA  ********                                                         {/}{border.focus}│{/}
+{border.focus}│{/}{selection.fg bold on:selection.bg} CONFIRMAR   {/}{selection.fg on:selection.bg}(repítela) ← edita                                               {/}{border.focus}│{/}
+{border.focus}│ {/}{fg.muted}LUKS        ********                                                         {/}{border.focus}│{/}
+{border.focus}│ {/}{fg.muted}LUKS CONF.  ********                                                         {/}{border.focus}│{/}
+{border.focus}│                                                                              │{/}
+{border.focus}│ {/}{fg.faint}La contraseña de LUKS cifra el disco completo (LUKS2).                       {/}{border.focus}│{/}
+{border.focus}│                                                                              │{/}
+{border.focus}╰──────────────────────────────────────────────────────────────────────────────╯{/}
+{border.default on:bg.surface}╭─ {/}{fg.title bold on:bg.surface}REGLAS {/}{border.default on:bg.surface}─────────────────────────────────────────────────────────────────────╮{/}
+{border.default on:bg.surface}│                                                                              │{/}
+{border.default on:bg.surface}│ {/}{fg.faint on:bg.surface}· usuario: minúsculas, dígitos, «-» y «_»; no empieza por dígito             {/}{border.default on:bg.surface}│{/}
+{border.default on:bg.surface}│ {/}{fg.faint on:bg.surface}· hostname: RFC 1123, máx. 63 caracteres                                     {/}{border.default on:bg.surface}│{/}
+{border.default on:bg.surface}│ {/}{fg.faint on:bg.surface}· contraseñas: mínimo 8 caracteres                                           {/}{border.default on:bg.surface}│{/}
+{border.default on:bg.surface}│ {/}{fg.faint on:bg.surface}· la contraseña de LUKS se pide aparte del usuario                           {/}{border.default on:bg.surface}│{/}
+{border.default on:bg.surface}│                                                                              │{/}
+{border.default on:bg.surface}│                                                                              │{/}
+{border.default on:bg.surface}│{/}{fg.default on:bg.surface}Mínimo 8 caracteres · solo minúsculas en el usuario                           {/}{border.default on:bg.surface}│{/}
+{keyhint.key bold on:statusbar.bg} ↑↓ {/}{keyhint.desc on:statusbar.bg}campo  {/}{keyhint.key bold on:statusbar.bg}enter {/}{keyhint.desc on:statusbar.bg}editar  {/}{keyhint.key bold on:statusbar.bg}esc {/}{keyhint.desc on:statusbar.bg}atrás                                      {/}{keyhint.key bold on:statusbar.bg}? {/}{keyhint.desc on:statusbar.bg}ayuda {/}

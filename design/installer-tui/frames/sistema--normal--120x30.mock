@@ -1,0 +1,42 @@
+#! tui-mockup 1
+#! size: 120x30
+#! caps: attrs=bold,inverse colors=16 glyphs=unicode widgets=prompt,menu,form,progress,modal source=code
+#! title: Instalador Kinder OS · sistema
+#! state: normal
+#! theme: /home/andrea/Proyectos/kinderOS/design/installer-tui/nothing-dark.json
+#! note: recuentos de paquetes: ejemplo inventado
+#! region r1 header 0,0,120,1
+#! region r2 form 0,2,120,9 COMPOSITOR · TERMINAL · DISCO · ARRANQUE
+#! region r3 panel 0,11,120,19 SE INSTALARÁN
+#! region r4 keybar 0,29,120,1
+#! focus r2
+{fg.title bold on:statusbar.bg}  KINDER OS · INSTALADOR                                                                             {/}{fg.muted on:statusbar.bg}PASO 3/8  {/}{accent.secondary on:statusbar.bg}███░░░░░ {/}
+{fg.title bold} 3 · SISTEMA{/}
+{border.focus}╭─ {/}{fg.title bold}COMPOSITOR · TERMINAL · DISCO · ARRANQUE {/}{border.focus}───────────────────────────────────────────────────────────────────────────╮{/}
+{border.focus}│                                                                                                                      │{/}
+{border.focus}│{/}{selection.fg bold on:selection.bg} COMPOSITOR {/}{selection.fg on:selection.bg}niri  ◂ ▸                                                                                                 {/}{border.focus}│{/}
+{border.focus}│ {/}{fg.muted}TERMINAL   {/}{fg.default}foot  {/}{fg.faint}◂ ▸                                                                                                 {/}{border.focus}│{/}
+{border.focus}│ {/}{fg.muted}ARCHIVOS   {/}{fg.default}btrfs + LUKS2  {/}{fg.faint}◂ ▸                                                                                        {/}{border.focus}│{/}
+{border.focus}│ {/}{fg.muted}ARRANQUE   {/}{fg.default}systemd-boot (UEFI)  {/}{fg.faint}◂ ▸                                                                                  {/}{border.focus}│{/}
+{border.focus}│                                                                                                                      │{/}
+{border.focus}│                                                                                                                      │{/}
+{border.focus}╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯{/}
+{border.default on:bg.surface}╭─ {/}{fg.title bold on:bg.surface}SE INSTALARÁN {/}{border.default on:bg.surface}──────────────────────────────────────────────────────────────────────────────────────────────────────╮{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│ {/}{fg.muted on:bg.surface}niri          {/}{fg.default on:bg.surface}45 paquetes · session niri                                                                             {/}{border.default on:bg.surface}│{/}
+{border.default on:bg.surface}│ {/}{fg.muted on:bg.surface}foot          {/}{fg.default on:bg.surface}12 paquetes · terminfo foot-terminfo                                                                   {/}{border.default on:bg.surface}│{/}
+{border.default on:bg.surface}│ {/}{fg.muted on:bg.surface}btrfs         {/}{fg.default on:bg.surface}btrfs-progs + subvolúmenes @ @home @log @pkg                                                           {/}{border.default on:bg.surface}│{/}
+{border.default on:bg.surface}│ {/}{fg.muted on:bg.surface}systemd-boot  {/}{fg.default on:bg.surface}sin grub · entradas con microcódigo                                                                    {/}{border.default on:bg.surface}│{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│ {/}{fg.faint on:bg.surface}El gestor de arranque cae a GRUB si el medio arranca en modo BIOS.                                                   {/}{border.default on:bg.surface}│{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│{/}{fg.default on:bg.surface}Solo GRUB está disponible en modo BIOS                                                                                {/}{border.default on:bg.surface}│{/}
+{keyhint.key bold on:statusbar.bg} ↑↓ {/}{keyhint.desc on:statusbar.bg}campo  {/}{keyhint.key bold on:statusbar.bg}◂▸ {/}{keyhint.desc on:statusbar.bg}cambiar  {/}{keyhint.key bold on:statusbar.bg}esc {/}{keyhint.desc on:statusbar.bg}atrás                                                                                {/}{keyhint.key bold on:statusbar.bg}? {/}{keyhint.desc on:statusbar.bg}ayuda {/}

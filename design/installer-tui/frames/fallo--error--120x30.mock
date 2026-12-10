@@ -1,0 +1,42 @@
+#! tui-mockup 1
+#! size: 120x30
+#! caps: attrs=bold,inverse colors=16 glyphs=unicode widgets=prompt,menu,form,progress,modal source=code
+#! title: Instalador Kinder OS · fallo
+#! state: error
+#! theme: /home/andrea/Proyectos/kinderOS/design/installer-tui/nothing-dark.json
+#! note: causa, rutas de registro y líneas: ejemplo inventado
+#! region r1 header 0,0,120,1
+#! region r2 log 0,2,120,8 ERROR EN EL PASO 7
+#! region r3 log 0,10,120,20 REGISTRO · ÚLTIMAS 4 LÍNEAS
+#! region r4 keybar 0,29,120,1
+#! focus r2
+{fg.title bold on:statusbar.bg}  KINDER OS · INSTALADOR                                                                             {/}{fg.muted on:statusbar.bg}PASO 7/8  {/}{accent.secondary on:statusbar.bg}███████░ {/}
+{fg.title bold} 7 · CONFIGURACIÓN{/}
+{border.focus}╭─ {/}{fg.title bold}ERROR EN EL PASO 7 {/}{border.focus}─────────────────────────────────────────────────────────────────────────────────────────────────╮{/}
+{border.focus}│                                                                                                                      │{/}
+{border.focus}│ {/}{fg.on-accent bold on:status.error}  FALLÓ  {/}{fg.default}  mkinitcpio falló en el chroot (código 1)                                                                  {/}{border.focus}│{/}
+{border.focus}│                                                                                                                      │{/}
+{border.focus}│ {/}{fg.default}Los discos siguen montados en /mnt: no reinicies todavía.                                                            {/}{border.focus}│{/}
+{border.focus}│ {/}{fg.default}Causa probable: hook sd-encrypt sin cryptsetup en el destino.                                                        {/}{border.focus}│{/}
+{border.focus}│                                                                                                                      │{/}
+{border.focus}╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯{/}
+{border.default on:bg.surface}╭─ {/}{fg.title bold on:bg.surface}REGISTRO · ÚLTIMAS 4 LÍNEAS {/}{border.default on:bg.surface}────────────────────────────────────────────────────────────────────────────────────────╮{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│ {/}{fg.muted on:bg.surface}:: building image 'default'                                                                                          {/}{border.default on:bg.surface}│{/}
+{border.default on:bg.surface}│ {/}{status.error on:bg.surface}:: ERROR: hook 'sd-encrypt' not found                                                                                {/}{border.default on:bg.surface}│{/}
+{border.default on:bg.surface}│ {/}{fg.muted on:bg.surface}:: generating '/boot/initramfs-linux.img'                                                                            {/}{border.default on:bg.surface}│{/}
+{border.default on:bg.surface}│ {/}{status.error on:bg.surface}mkinitcpio: fallo al generar imagen                                                                                  {/}{border.default on:bg.surface}│{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│{/}{status.info on:bg.surface}i {/}{fg.default on:bg.surface}Nada se perdió: el paso se repite sobre el mismo estado                                                             {/}{border.default on:bg.surface}│{/}
+{keyhint.key bold on:statusbar.bg} enter {/}{keyhint.desc on:statusbar.bg}reintentar paso  {/}{keyhint.key bold on:statusbar.bg}l {/}{keyhint.desc on:statusbar.bg}registro completo  {/}{keyhint.key bold on:statusbar.bg}ctrl+c {/}{keyhint.desc on:statusbar.bg}salir (limpia)                                                      {/}

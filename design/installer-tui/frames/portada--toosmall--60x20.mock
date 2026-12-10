@@ -1,0 +1,27 @@
+#! tui-mockup 1
+#! size: 60x20
+#! caps: attrs=bold,inverse colors=16 glyphs=unicode widgets=prompt,menu,form,progress,modal source=code
+#! title: Instalador Kinder OS
+#! state: toosmall
+#! theme: /home/andrea/Proyectos/kinderOS/design/installer-tui/nothing-dark.json
+#! region r1 keybar 0,19,60,1
+
+
+
+
+
+
+{fg.title bold}                  Instalador de Kinder OS{/}
+
+{fg.title bold}                 Pantalla demasiado pequeña{/}
+
+{fg.default}                Anchura 60 · se necesitan 80{/}
+{fg.default}                Altura 20 · se necesitan 24{/}
+
+{fg.faint}           Amplía la consola o cambia a otra tty.{/}
+
+
+
+
+
+{keyhint.key bold on:statusbar.bg}                                                    q {/}{keyhint.desc on:statusbar.bg}salir {/}

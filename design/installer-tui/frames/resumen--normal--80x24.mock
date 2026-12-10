@@ -1,0 +1,36 @@
+#! tui-mockup 1
+#! size: 80x24
+#! caps: attrs=bold,inverse colors=16 glyphs=unicode widgets=prompt,menu,form,progress,modal source=code
+#! title: Instalador Kinder OS · resumen
+#! state: normal
+#! theme: /home/andrea/Proyectos/kinderOS/design/installer-tui/nothing-dark.json
+#! note: valores y árbol de particiones: ejemplo inventado
+#! region r1 header 0,0,80,1
+#! region r2 form 0,2,80,13 TODO LISTO PARA INSTALAR
+#! region r3 tree 0,15,80,9 EL DISCO HOY (se borra)
+#! region r4 keybar 0,23,80,1
+#! focus r2
+{fg.title bold on:statusbar.bg}  KINDER OS · INSTALADOR                                     {/}{fg.muted on:statusbar.bg}PASO 4/8  {/}{accent.secondary on:statusbar.bg}████░░░░ {/}
+{fg.title bold} 4 · RESUMEN{/}
+{border.focus}╭─ {/}{fg.title bold}TODO LISTO PARA INSTALAR {/}{border.focus}───────────────────────────────────────────────────╮{/}
+{border.focus}│                                                                              │{/}
+{border.focus}│{/}{selection.fg bold on:selection.bg} > DISCO     {/}{selection.fg on:selection.bg}/dev/nvme0n1 · Samsung 980 · 476G   enter edita                  {/}{border.focus}│{/}
+{border.focus}│ {/}{fg.muted}CONTENIDO {/}{fg.default}ahora: Windows 11 · NTFS · 476G                                    {/}{border.focus}│{/}
+{border.focus}│ {/}{fg.muted}HOSTNAME  {/}{fg.default}kindernos                                                          {/}{border.focus}│{/}
+{border.focus}│ {/}{fg.muted}USUARIO   {/}{fg.default}andrea · shell fish                                                {/}{border.focus}│{/}
+{border.focus}│ {/}{fg.muted}SISTEMA   {/}{fg.default}niri + foot · btrfs + LUKS2                                        {/}{border.focus}│{/}
+{border.focus}│ {/}{fg.muted}ARRANQUE  {/}{fg.default}systemd-boot (UEFI)                                                {/}{border.focus}│{/}
+{border.focus}│ {/}{fg.muted}KERNEL    {/}{fg.default}linux-cachyos (autodetectado)                                      {/}{border.focus}│{/}
+{border.focus}│ {/}{fg.muted}PAQUETES  {/}{fg.default}214 obligatorios · 12 opcionales AUR                               {/}{border.focus}│{/}
+{border.focus}│                                                                              │{/}
+{border.focus}│ {/}{fg.faint}Nada se ha escrito todavía; instalar pide confirmación final.                {/}{border.focus}│{/}
+{border.focus}╰──────────────────────────────────────────────────────────────────────────────╯{/}
+{border.default on:bg.surface}╭─ {/}{fg.title bold on:bg.surface}EL DISCO HOY (se borra) {/}{border.default on:bg.surface}────────────────────────────────────────────────────╮{/}
+{border.default on:bg.surface}│ {/}{fg.default on:bg.surface}nvme0n1 · 476G                                                               {/}{border.default on:bg.surface}│{/}
+{border.default on:bg.surface}│ {/}{fg.faint on:bg.surface}├── {/}{fg.default on:bg.surface}p1 · ESP · 100M · FAT32                                                  {/}{border.default on:bg.surface}│{/}
+{border.default on:bg.surface}│ {/}{fg.faint on:bg.surface}└── {/}{fg.default on:bg.surface}p5 · Windows C: · 475G · NTFS                                            {/}{border.default on:bg.surface}│{/}
+{border.default on:bg.surface}│                                                                              │{/}
+{border.default on:bg.surface}│                                                                              │{/}
+{border.default on:bg.surface}│                                                                              │{/}
+{border.default on:bg.surface}│                                                                              │{/}
+{keyhint.key bold on:statusbar.bg} ↑↓ {/}{keyhint.desc on:statusbar.bg}campo  {/}{keyhint.key bold on:statusbar.bg}enter {/}{keyhint.desc on:statusbar.bg}editar  {/}{keyhint.key bold on:statusbar.bg}i {/}{keyhint.desc on:statusbar.bg}instalar                                     {/}{keyhint.key bold on:statusbar.bg}? {/}{keyhint.desc on:statusbar.bg}ayuda {/}

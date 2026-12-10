@@ -1,0 +1,43 @@
+#! tui-mockup 1
+#! size: 120x30
+#! caps: attrs=bold,inverse colors=16 glyphs=unicode widgets=prompt,menu,form,progress,modal source=code
+#! title: Instalador Kinder OS · disco
+#! state: normal
+#! theme: /home/andrea/Proyectos/kinderOS/design/installer-tui/nothing-dark.json
+#! note: discos, modelos, particiones y contenido: datos de ejemplo inventados
+#! region r1 header 0,0,120,1
+#! region r2 list 0,2,120,6 DISCOS (2)
+#! region r3 panel 0,8,120,22 DISCO SELECCIONADO
+#! region r4 keybar 0,29,120,1
+#! focus r2
+#! selected r2 1
+{fg.title bold on:statusbar.bg}  KINDER OS · INSTALADOR                                                                             {/}{fg.muted on:statusbar.bg}PASO 1/8  {/}{accent.secondary on:statusbar.bg}█░░░░░░░ {/}
+{fg.title bold} 1 · DISCO{/}
+{border.focus}╭─ {/}{fg.title bold}DISCOS (2) {/}{border.focus}─────────────────────────────────────────────────────────────────────────────────────────────────────────╮{/}
+{border.focus}│      {/}{table.header bold}DEV        TAMAÑO MODELO          CONTENIDO ACTUAL                                                              {/}{border.focus}│{/}
+{border.focus}│{/}{accent.primary bold on:selection.bg} >    {/}{selection.fg on:selection.bg}nvme0n1      476G Samsung 980     Windows 11 · NTFS · 1 partición                                               {/}{border.focus}│{/}
+{border.focus}│      {/}{fg.muted}sdb          2.0T WD Elements     vacío                                                                         {/}{border.focus}│{/}
+{border.focus}│                                                                                                                      │{/}
+{border.focus}╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯{/}
+{border.default on:bg.surface}╭─ {/}{fg.title bold on:bg.surface}DISCO SELECCIONADO {/}{border.default on:bg.surface}─────────────────────────────────────────────────────────────────────────────────────────────────╮{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│ {/}{fg.muted on:bg.surface}MODELO        {/}{fg.default on:bg.surface}Samsung 980 PRO 1TB (NVMe)                                                                             {/}{border.default on:bg.surface}│{/}
+{border.default on:bg.surface}│ {/}{fg.muted on:bg.surface}PARTICIONES   {/}{fg.default on:bg.surface}2 · ESP 100M + C: 475G NTFS                                                                            {/}{border.default on:bg.surface}│{/}
+{border.default on:bg.surface}│ {/}{fg.muted on:bg.surface}INTERFAZ      {/}{fg.default on:bg.surface}NVMe · PCIe 3.0 x4                                                                                     {/}{border.default on:bg.surface}│{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│ {/}{fg.on-accent bold on:status.error}  SE BORRA  {/}{fg.muted on:bg.surface}  y se reinstala desde cero                                                                              {/}{border.default on:bg.surface}│{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{border.default on:bg.surface}│                                                                                                                      │{/}
+{keyhint.key bold on:statusbar.bg} ↑↓ {/}{keyhint.desc on:statusbar.bg}elegir  {/}{keyhint.key bold on:statusbar.bg}enter {/}{keyhint.desc on:statusbar.bg}confirmar                                                                                     {/}{keyhint.key bold on:statusbar.bg}? {/}{keyhint.desc on:statusbar.bg}ayuda {/}

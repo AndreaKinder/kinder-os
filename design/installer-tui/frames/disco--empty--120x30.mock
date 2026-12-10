@@ -1,0 +1,40 @@
+#! tui-mockup 1
+#! size: 120x30
+#! caps: attrs=bold,inverse colors=16 glyphs=unicode widgets=prompt,menu,form,progress,modal source=code
+#! title: Instalador Kinder OS · disco
+#! state: empty
+#! theme: /home/andrea/Proyectos/kinderOS/design/installer-tui/nothing-dark.json
+#! region r1 header 0,0,120,1
+#! region r2 list 0,2,120,28 DISCOS (0)
+#! region r3 keybar 0,29,120,1
+#! focus r2
+{fg.title bold on:statusbar.bg}  KINDER OS · INSTALADOR                                                                             {/}{fg.muted on:statusbar.bg}PASO 1/8  {/}{accent.secondary on:statusbar.bg}█░░░░░░░ {/}
+{fg.title bold} 1 · DISCO{/}
+{border.focus}╭─ {/}{fg.title bold}DISCOS (0) {/}{border.focus}─────────────────────────────────────────────────────────────────────────────────────────────────────────╮{/}
+{border.focus}│                                                                                                                      │{/}
+{border.focus}│                                                                                                                      │{/}
+{border.focus}│                                                                                                                      │{/}
+{border.focus}│                                                                                                                      │{/}
+{border.focus}│                                                                                                                      │{/}
+{border.focus}│                                                                                                                      │{/}
+{border.focus}│                                                                                                                      │{/}
+{border.focus}│                                                                                                                      │{/}
+{border.focus}│                                                                                                                      │{/}
+{border.focus}│                                                                                                                      │{/}
+{border.focus}│                                                                                                                      │{/}
+{border.focus}│                                                                                                                      │{/}
+{border.focus}│                                                          {/}{status.warning bold}▲                                                           {/}{border.focus}│{/}
+{border.focus}│                                       {/}{fg.default}No hay discos disponibles para instalar.                                       {/}{border.focus}│{/}
+{border.focus}│                                 {/}{fg.muted}Conecta un disco interno y pulsa r para reescanear.                                  {/}{border.focus}│{/}
+{border.focus}│                                                                                                                      │{/}
+{border.focus}│                                                                                                                      │{/}
+{border.focus}│                                                                                                                      │{/}
+{border.focus}│                                                                                                                      │{/}
+{border.focus}│                                                                                                                      │{/}
+{border.focus}│                                                                                                                      │{/}
+{border.focus}│                                                                                                                      │{/}
+{border.focus}│                                                                                                                      │{/}
+{border.focus}│                                                                                                                      │{/}
+{border.focus}│                                                                                                                      │{/}
+{border.focus}│{/}{status.warning}▲ {/}{fg.default}Ningún disco interno detectado                                                                                      {/}{border.focus}│{/}
+{keyhint.key bold on:statusbar.bg} r {/}{keyhint.desc on:statusbar.bg}reescanear  {/}{keyhint.key bold on:statusbar.bg}q {/}{keyhint.desc on:statusbar.bg}salir                                                                                                  {/}
